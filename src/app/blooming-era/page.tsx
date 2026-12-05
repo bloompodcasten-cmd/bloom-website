@@ -6,7 +6,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import retreatWindow from "@/assets/images/retreat-window.jpg";
 import valleyView from "@/assets/images/valley-view.jpg";
-import whiteBlossom from "@/assets/images/white-blossom.jpg";
+import dancingDoorway from "@/assets/images/dancing-doorway.jpg";
+import movementDoorway from "@/assets/images/movement-doorway.jpg";
+import movementTogether from "@/assets/images/movement-together.jpg";
 
 export const metadata: Metadata = {
   title: "Blooming Era",
@@ -265,45 +267,54 @@ export default function BloomingEraPage() {
               </p>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[2/3] w-full max-w-xs md:col-span-4 md:col-start-9">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden md:col-span-5 md:col-start-8">
             <Image
-              src={whiteBlossom}
-              alt="En enkelt hvid blomst ligger på et mørkt stengulv."
+              src={movementTogether}
+              alt="En gruppe kvinder bevæger sig frit sammen i en åben dør med udsigt til en grøn eng."
               placeholder="blur"
               fill
-              sizes="(max-width: 768px) 80vw, 20rem"
-              className="object-cover"
+              sizes="(max-width: 768px) 90vw, 28rem"
+              className="object-cover object-[50%_60%]"
             />
           </div>
         </section>
 
         {/* Living Yolates */}
-        <section
-          aria-labelledby="yolates-title"
-          className="bg-sand/60"
-        >
-          <div className="reveal mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 md:py-32">
-            <p className="text-xs tracking-[0.28em] text-olive uppercase">
-              Metoden
-            </p>
-            <h2
-              id="yolates-title"
-              className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
-            >
-              Living <em>Yolates</em>
-            </h2>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-earth/80">
-              Kernen i forløbet er Living Yolates — vores praksis, hvor yoga og
-              pilates mødes med åndedræt, nærvær og refleksion. Det er bevægelse,
-              der styrker kroppen og åbner for det, der bor indeni.
-            </p>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-earth/80">
-              Som deltager får du også adgang til{" "}
-              <strong className="font-medium text-earth">
-                Living Yolates Circle
-              </strong>
-              .
-            </p>
+        <section aria-labelledby="yolates-title" className="bg-sand/60">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-12 md:gap-16 md:py-32 lg:px-12">
+            <div className="relative aspect-[4/5] overflow-hidden md:col-span-6">
+              <Image
+                src={movementDoorway}
+                alt="Deltagere i bevægelse i en træsal med store, åbne døre ud mod en eng i efterårslys."
+                placeholder="blur"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover object-[50%_65%]"
+              />
+            </div>
+            <div className="reveal md:col-span-5 md:col-start-8">
+              <p className="text-xs tracking-[0.28em] text-olive uppercase">
+                Metoden
+              </p>
+              <h2
+                id="yolates-title"
+                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+              >
+                Living <em>Yolates</em>
+              </h2>
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-earth/80">
+                Kernen i forløbet er Living Yolates — vores praksis, hvor yoga og
+                pilates mødes med åndedræt, nærvær og refleksion. Det er
+                bevægelse, der styrker kroppen og åbner for det, der bor indeni.
+              </p>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-earth/80">
+                Som deltager får du også adgang til{" "}
+                <strong className="font-medium text-earth">
+                  Living Yolates Circle
+                </strong>
+                .
+              </p>
+            </div>
           </div>
         </section>
 
@@ -328,7 +339,17 @@ export default function BloomingEraPage() {
                 grounder, giver slip og tuner ind på dagens tema. Midt på dagen
                 spiser vi en nærende frokost på vandet.
               </p>
-              <p className="mt-5 max-w-md leading-relaxed text-earth/65">
+              <div className="relative mt-10 aspect-[4/5] w-full max-w-sm overflow-hidden">
+                <Image
+                  src={dancingDoorway}
+                  alt="En kvinde danser med lukkede øjne i en åben dør, mens gruppen bevæger sig bag hende."
+                  placeholder="blur"
+                  fill
+                  sizes="(max-width: 768px) 90vw, 24rem"
+                  className="object-cover object-[50%_55%]"
+                />
+              </div>
+              <p className="mt-8 max-w-md leading-relaxed text-earth/65">
                 Sådan ser den første søndag ud:
               </p>
             </div>
