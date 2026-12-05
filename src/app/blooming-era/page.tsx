@@ -145,26 +145,49 @@ const takeHome = [
 ];
 
 
-function BookingButton({
-  href,
-  variant = "light",
-}: {
-  href: string;
-  variant?: "light" | "dark";
-}) {
+type Tone = "light" | "dark";
+
+/** Primary call to action: go straight to payment. */
+function SignUpButton({ tone = "light" }: { tone?: Tone }) {
   const styles =
-    variant === "light"
+    tone === "light"
       ? "bg-linen text-ink hover:bg-sand"
       : "bg-ink text-linen hover:bg-clay";
 
   return (
     <a
-      href={href}
-      className={`inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
+      href="#sikr-din-plads"
+      className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      Book gratis afklaringssamtale
+      Tilmeld dig nu
       <span aria-hidden="true">→</span>
     </a>
+  );
+}
+
+/** Secondary call to action: book a free discovery call first. */
+function DiscoveryCallButton({ tone = "light" }: { tone?: Tone }) {
+  const styles =
+    tone === "light"
+      ? "border-linen/70 text-linen hover:bg-linen hover:text-ink"
+      : "border-ink/40 text-ink hover:border-ink hover:bg-ink hover:text-linen";
+
+  return (
+    <a
+      href="#afklaring"
+      className={`inline-flex items-center justify-center gap-3 rounded-full border px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
+    >
+      Book afklaringssamtale
+    </a>
+  );
+}
+
+function CallsToAction({ tone = "light" }: { tone?: Tone }) {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <SignUpButton tone={tone} />
+      <DiscoveryCallButton tone={tone} />
+    </div>
   );
 }
 
@@ -208,8 +231,8 @@ export default function BloomingEraPage() {
               Line K og Paula.
             </p>
 
-            <div className="mt-10 flex animate-unfold flex-col gap-6 [animation-delay:500ms] sm:flex-row sm:items-center sm:gap-10">
-              <BookingButton href="#afklaring" />
+            <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
+              <CallsToAction />
               <dl className="flex gap-8 text-sm">
                 <div>
                   <dt className="sr-only">Søndage</dt>
@@ -663,7 +686,7 @@ export default function BloomingEraPage() {
                 ))}
               </ul>
               <div>
-                <BookingButton href="#afklaring" variant="dark" />
+                <CallsToAction tone="dark" />
                 <p className="mt-4 text-sm text-earth/65">
                   I tvivl om forløbet er noget for dig? Start med en gratis og
                   uforpligtende afklaringssamtale.
@@ -671,7 +694,10 @@ export default function BloomingEraPage() {
               </div>
             </div>
 
-            <div className="border-t border-earth/15 pt-12 md:col-span-2">
+            <div
+              id="sikr-din-plads"
+              className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
+            >
               <SeatCheckout />
             </div>
           </div>
