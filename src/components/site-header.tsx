@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const navItems = [
-  { href: "#blooming", label: "Blooming" },
-  { href: "#retreats", label: "Retreats" },
-  { href: "#podcast", label: "Podcast" },
-  { href: "#om-bloom", label: "Om BLOOM" },
+  { href: "/blooming-era", label: "Blooming Era" },
+  { href: "/#retreats", label: "Retreats" },
+  { href: "/#podcast", label: "Podcast" },
+  { href: "/#om-bloom", label: "Om BLOOM" },
 ];
 
 export function SiteHeader() {
@@ -24,15 +24,15 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <li
                 key={item.href}
-                // Keep the mobile header calm: only the podcast link on small screens.
-                className={item.href === "#podcast" ? "" : "hidden md:block"}
+                // Keep the mobile header calm: only the programme link on small screens.
+                className={item.href === "/blooming-era" ? "" : "hidden md:block"}
               >
-                <a
+                <Link
                   href={item.href}
                   className="opacity-85 transition-opacity duration-300 hover:opacity-100"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

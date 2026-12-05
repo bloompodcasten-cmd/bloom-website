@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 
 type OfferingProps = {
   id: string;
@@ -58,7 +59,7 @@ export function Offering({
         <p className="mt-6 max-w-md text-lg leading-relaxed text-earth/80">
           {description}
         </p>
-        <a
+        <Link
           href={cta.href}
           className="group mt-9 inline-flex items-center gap-3 border-b border-earth/30 pb-1 text-sm tracking-[0.18em] text-earth uppercase transition-colors duration-300 hover:border-clay hover:text-clay"
         >
@@ -69,7 +70,7 @@ export function Offering({
           >
             →
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );

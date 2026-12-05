@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Offering } from "@/components/offering";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import clayFigure from "@/assets/images/clay-figure.jpg";
 import courtyardStillness from "@/assets/images/courtyard-stillness.jpg";
@@ -83,11 +84,11 @@ export default function Home() {
         </section>
 
         <Offering
-          id="blooming"
-          eyebrow="Forløbet"
-          title="Blooming"
-          description="Et fordybende forløb, der samler retreats, bevægelse, næring, refleksion og fællesskab. En invitation til at give dig selv tid til at folde dig ud."
-          cta={{ href: "#hold-kontakten", label: "Hør mere" }}
+          id="blooming-era"
+          eyebrow="Forløbet · Foråret 2027"
+          title="Blooming Era"
+          description="Et transformerende forløb, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Fem søndage, et afsluttende retreat og kun 12 pladser."
+          cta={{ href: "/blooming-era", label: "Se forløbet" }}
           image={{
             src: tomatoHand,
             alt: "En hånd holder en moden, ribbet tomat frem i det varme sollys.",
@@ -152,25 +153,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer
-        id="hold-kontakten"
-        className="scroll-mt-8 bg-ink px-5 py-20 text-linen sm:px-8 lg:px-12"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col gap-12 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-serif text-6xl tracking-[0.18em] italic sm:text-7xl">
-              BLOOM
-            </p>
-            <p className="mt-4 max-w-sm text-linen/70">
-              Snart kan du tilmelde dig vores nyhedsbrev og se kommende
-              retreats her. Indtil da — følg med i podcasten.
-            </p>
-          </div>
-          <p className="text-xs tracking-[0.24em] text-linen/50 uppercase">
-            © BLOOM
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

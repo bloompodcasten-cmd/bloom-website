@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+
+export function SiteFooter() {
+  return (
+    <footer
+      id="hold-kontakten"
+      className="scroll-mt-8 bg-ink px-5 py-20 text-linen sm:px-8 lg:px-12"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Link
+            href="/"
+            className="font-serif text-6xl tracking-[0.18em] italic sm:text-7xl"
+          >
+            BLOOM
+          </Link>
+          <p className="mt-4 max-w-sm text-linen/70">
+            Snart kan du tilmelde dig vores nyhedsbrev og se kommende retreats
+            her. Indtil da — følg med i podcasten.
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 text-xs tracking-[0.24em] uppercase md:items-end">
+          <a
+            href={`mailto:${site.contactEmail}`}
+            className="text-linen/80 transition-colors hover:text-linen"
+          >
+            Skriv til os
+          </a>
+          <p className="text-linen/50">© BLOOM</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
