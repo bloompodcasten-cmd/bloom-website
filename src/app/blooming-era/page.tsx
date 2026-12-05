@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { BloomStage } from "@/components/bloom-stage";
 import { DiscoveryCallForm } from "@/components/discovery-call-form";
+import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import retreatWindow from "@/assets/images/retreat-window.jpg";
@@ -9,6 +10,7 @@ import valleyView from "@/assets/images/valley-view.jpg";
 import dancingDoorway from "@/assets/images/dancing-doorway.jpg";
 import movementDoorway from "@/assets/images/movement-doorway.jpg";
 import movementTogether from "@/assets/images/movement-together.jpg";
+import { bloomingEra, formatKr } from "./programme";
 
 export const metadata: Metadata = {
   title: "Blooming Era",
@@ -17,8 +19,8 @@ export const metadata: Metadata = {
 };
 
 const programme = {
-  price: "17.995 kr.",
-  seats: 12,
+  price: formatKr(bloomingEra.priceOre),
+  seats: bloomingEra.seats,
 };
 
 type Module = {
@@ -656,10 +658,14 @@ export default function BloomingEraPage() {
               <div>
                 <BookingButton href="#afklaring" variant="dark" />
                 <p className="mt-4 text-sm text-earth/65">
-                  Første skridt er en gratis og uforpligtende
-                  afklaringssamtale.
+                  I tvivl om forløbet er noget for dig? Start med en gratis og
+                  uforpligtende afklaringssamtale.
                 </p>
               </div>
+            </div>
+
+            <div className="border-t border-earth/15 pt-12 md:col-span-2">
+              <SeatCheckout />
             </div>
           </div>
         </section>
