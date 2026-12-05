@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BloomStage } from "@/components/bloom-stage";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { mailtoLink } from "@/lib/site";
-import forestPath from "@/assets/images/forest-path.jpg";
 import retreatWindow from "@/assets/images/retreat-window.jpg";
 import valleyView from "@/assets/images/valley-view.jpg";
 import whiteBlossom from "@/assets/images/white-blossom.jpg";
@@ -22,54 +22,72 @@ const programme = {
 
 type Module = {
   number: string;
+  stage: 1 | 2 | 3 | 4 | 5;
   date: string;
   /** Machine-readable date for the <time> element. */
   isoDate: string;
-  title: string;
+  keyword: string;
+  /** Title is rendered as `titleStart` followed by an italic `titleAccent`. */
+  titleStart: string;
+  titleAccent: string;
   description: string;
 };
 
-// Module themes are drafts — replace with the final content when ready.
 const modules: Module[] = [
   {
     number: "01",
+    stage: 1,
     date: "Søndag 28. februar 2027",
     isoDate: "2027-02-28",
-    title: "Rødder",
+    keyword: "Indad",
+    titleStart: "Kom hjem til",
+    titleAccent: "dig selv",
     description:
-      "Vi lander. Du mærker, hvor du står lige nu, og sætter din intention for din blooming era.",
+      "Vi lander og vender blikket indad. Du mærker, hvor du står lige nu — og sætter intentionen for din blooming era.",
   },
   {
     number: "02",
+    stage: 2,
     date: "Søndag 21. marts 2027",
     isoDate: "2027-03-21",
-    title: "Krop",
+    keyword: "Frihed",
+    titleStart: "Giv",
+    titleAccent: "slip",
     description:
-      "Living Yolates som fundament. Styrke, åndedræt og bevægelse, der får dig hjem i kroppen.",
+      "Vi slipper det, der ikke længere tjener dig. Gamle mønstre, forventninger og spændinger får lov at gå, så du kan sætte dig selv fri.",
   },
   {
     number: "03",
+    stage: 3,
     date: "Søndag 11. april 2027",
     isoDate: "2027-04-11",
-    title: "Nydelse",
+    keyword: "Lyst",
+    titleStart: "Tænd din",
+    titleAccent: "gnist",
     description:
-      "At tage imod. Vi udforsker lyst, sanselighed og det, der nærer dig.",
+      "Vi vækker lysten. Gennem krop, sanser og bevægelse tænder vi den livsglæde, der får dig til at gløde indefra.",
   },
   {
     number: "04",
+    stage: 4,
     date: "Søndag 2. maj 2027",
     isoDate: "2027-05-02",
-    title: "Sårbarhed",
+    keyword: "Udtryk",
+    titleStart: "Find din",
+    titleAccent: "stemme",
     description:
-      "At turde blive set. Vi slipper det, der holder dig tilbage, og styrker forbindelsen til dig selv og andre.",
+      "Du tør træde frem i dit eget unikke udtryk. Ikke mindre, ikke pænere — bare dig, helt og fuldt.",
   },
   {
     number: "05",
+    stage: 5,
     date: "Søndag 23. maj 2027",
     isoDate: "2027-05-23",
-    title: "Blomstring",
+    keyword: "Kraft",
+    titleStart: "Ej din",
+    titleAccent: "power",
     description:
-      "Dit drømmeliv tager form. Vi samler trådene og skaber retningen for det, der kommer.",
+      "Du står ved den, du er. Vi samler trådene og sætter retningen for det drømmeliv, du nu er klar til at skabe.",
   },
 ];
 
@@ -235,88 +253,124 @@ export default function BloomingEraPage() {
           </div>
         </section>
 
-        {/* Dates */}
+        {/* Dates — the journey from seed to full bloom */}
         <section
           id="datoer"
           aria-labelledby="dates-title"
-          className="mx-auto grid max-w-7xl scroll-mt-8 gap-14 px-5 py-24 sm:px-8 md:grid-cols-12 md:py-36 lg:px-12"
+          className="scroll-mt-8 px-5 py-24 sm:px-8 md:py-36 lg:px-12"
         >
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-12">
-              <p className="text-xs tracking-[0.28em] text-clay uppercase">
-                Forløbet
-              </p>
-              <h2
-                id="dates-title"
-                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
-              >
-                Fem søndage og et <em>retreat</em>
-              </h2>
-              <p className="mt-6 max-w-sm leading-relaxed text-earth/75">
-                Vi mødes hver tredje søndag fra den 28. februar. Tid og sted
-                oplyses ved tilmelding.
-              </p>
-              <div className="relative mt-10 hidden aspect-[2/3] w-full max-w-xs overflow-hidden md:block">
-                <Image
-                  src={forestPath}
-                  alt="En kvinde går ind i en solbeskinnet skov, set bagfra."
-                  placeholder="blur"
-                  fill
-                  sizes="20rem"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+          <div className="reveal mx-auto max-w-3xl text-center">
+            <p className="text-xs tracking-[0.28em] text-clay uppercase">
+              Rejsen
+            </p>
+            <h2
+              id="dates-title"
+              className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-7xl"
+            >
+              Fem søndage. <em>Én ny æra.</em>
+            </h2>
+            <p className="mx-auto mt-6 max-w-lg leading-relaxed text-earth/75">
+              Hver tredje søndag fra den 28. februar folder du dig lidt mere
+              ud — fra frø til fuld blomst. Tid og sted oplyses ved tilmelding.
+            </p>
           </div>
 
-          <ol className="md:col-span-7 md:col-start-6">
+          {/* Overview strip */}
+          <div className="reveal relative mx-auto mt-16 max-w-5xl md:mt-20">
+            <div
+              aria-hidden="true"
+              className="absolute top-7 right-[10%] left-[10%] h-px bg-gradient-to-r from-stone/30 via-clay/50 to-clay sm:top-10"
+            />
+            <ul className="relative grid grid-cols-5 gap-2 text-center">
+              {modules.map((module) => (
+                <li key={module.number}>
+                  <a
+                    href={`#modul-${module.number}`}
+                    className="group flex flex-col items-center"
+                  >
+                    <span className="grid size-14 place-items-center rounded-full bg-linen ring-1 ring-earth/15 transition-colors duration-300 group-hover:bg-sand sm:size-20">
+                      <BloomStage
+                        stage={module.stage}
+                        className="size-10 text-clay sm:size-14"
+                      />
+                    </span>
+                    <span className="mt-3 text-[0.6rem] tracking-[0.2em] text-earth/60 uppercase sm:text-xs">
+                      {module.keyword}
+                    </span>
+                    <span className="sr-only">
+                      {`Modul ${module.number}: ${module.titleStart} ${module.titleAccent}`}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Module details */}
+          <ol className="mx-auto mt-16 max-w-5xl md:mt-24">
             {modules.map((module) => (
               <li
                 key={module.number}
-                className="reveal grid grid-cols-[3.5rem_1fr] gap-4 border-t border-earth/15 py-9 sm:grid-cols-[5rem_1fr]"
+                id={`modul-${module.number}`}
+                className="reveal grid scroll-mt-12 grid-cols-[4.5rem_1fr] gap-x-5 gap-y-4 border-t border-earth/15 py-10 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_14rem_1fr] md:gap-x-10 md:py-14"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-serif text-4xl text-stone sm:text-5xl"
-                >
-                  {module.number}
-                </span>
-                <div>
+                <div className="row-span-2 md:row-span-1">
+                  <BloomStage
+                    stage={module.stage}
+                    className="w-full text-clay"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="font-serif text-5xl leading-none text-stone sm:text-6xl"
+                  >
+                    {module.number}
+                  </span>
                   <time
                     dateTime={module.isoDate}
                     className="text-xs tracking-[0.22em] text-clay uppercase"
                   >
                     {module.date}
                   </time>
-                  <h3 className="mt-2 font-serif text-3xl text-earth sm:text-4xl">
+                </div>
+
+                <div className="col-start-2 md:col-start-3">
+                  <p className="text-xs tracking-[0.28em] text-olive uppercase">
+                    {module.keyword}
+                  </p>
+                  <h3 className="mt-2 font-serif text-4xl leading-none text-earth sm:text-5xl">
                     <span className="sr-only">Modul {module.number}: </span>
-                    {module.title}
+                    {module.titleStart} <em>{module.titleAccent}</em>
                   </h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-earth/75">
+                  <p className="mt-4 max-w-md text-lg leading-relaxed text-earth/75">
                     {module.description}
                   </p>
                 </div>
               </li>
             ))}
 
-            <li className="reveal grid grid-cols-[3.5rem_1fr] gap-4 border-y border-earth/15 py-9 sm:grid-cols-[5rem_1fr]">
-              <span
-                aria-hidden="true"
-                className="font-serif text-4xl text-clay italic sm:text-5xl"
-              >
-                ✦
-              </span>
-              <div>
-                <p className="text-xs tracking-[0.22em] text-clay uppercase">
-                  Afslutning · Dato følger
-                </p>
-                <h3 className="mt-2 font-serif text-3xl text-earth sm:text-4xl">
-                  Retreat
-                </h3>
-                <p className="mt-3 max-w-md leading-relaxed text-earth/75">
-                  Vi runder forløbet af med et retreat, hvor alt det, du har
-                  sået, får lov at blomstre. Inkluderet i prisen.
-                </p>
+            <li className="reveal mt-6 overflow-hidden bg-earth text-linen">
+              <div className="grid gap-6 px-6 py-12 sm:px-10 md:grid-cols-[9rem_1fr] md:items-center md:gap-10 md:px-14">
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-6xl text-clay italic"
+                >
+                  ✦
+                </span>
+                <div>
+                  <p className="text-xs tracking-[0.28em] uppercase opacity-70">
+                    Afslutning · Dato følger · Inkluderet i prisen
+                  </p>
+                  <h3 className="mt-3 font-serif text-4xl leading-none sm:text-5xl">
+                    Retreat — <em>i fuld blomst</em>
+                  </h3>
+                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-linen/80">
+                    Vi runder forløbet af med et retreat, hvor alt det, du har
+                    sået, får lov at blomstre.
+                  </p>
+                </div>
               </div>
             </li>
           </ol>
