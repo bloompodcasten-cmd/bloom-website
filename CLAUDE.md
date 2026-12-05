@@ -76,6 +76,8 @@ Always:
 - Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` may be
   exposed to the browser. The Supabase service-role key is server-only.
 - Enable Row Level Security on every Supabase table.
+- Database schema lives in `supabase/migrations/` (run in the Supabase SQL editor).
+  Required env vars are listed in `.env.example`.
 
 ## Workflow
 

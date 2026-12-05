@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BloomStage } from "@/components/bloom-stage";
+import { DiscoveryCallForm } from "@/components/discovery-call-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { mailtoLink } from "@/lib/site";
 import retreatWindow from "@/assets/images/retreat-window.jpg";
 import valleyView from "@/assets/images/valley-view.jpg";
 import whiteBlossom from "@/assets/images/white-blossom.jpg";
@@ -11,13 +11,12 @@ import whiteBlossom from "@/assets/images/white-blossom.jpg";
 export const metadata: Metadata = {
   title: "Blooming Era",
   description:
-    "Blooming Era er et transformerende forløb med Line K og Paula. Fem moduler og et afsluttende retreat, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Kun 12 pladser.",
+    "Blooming Era er et transformerende forløb med Line K og Paula. Fem søndage på husbåden og et afsluttende retreat, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Kun 12 pladser.",
 };
 
 const programme = {
   price: "17.995 kr.",
   seats: 12,
-  signupHref: mailtoLink("Blooming Era – tilmelding"),
 };
 
 type Module = {
@@ -30,6 +29,7 @@ type Module = {
   /** Title is rendered as `titleStart` followed by an italic `titleAccent`. */
   titleStart: string;
   titleAccent: string;
+  tagline: string;
   description: string;
 };
 
@@ -40,8 +40,9 @@ const modules: Module[] = [
     date: "Søndag 28. februar 2027",
     isoDate: "2027-02-28",
     keyword: "Indad",
-    titleStart: "Kom hjem til",
-    titleAccent: "dig selv",
+    titleStart: "Kom",
+    titleAccent: "hjem",
+    tagline: "At vende blikket indad",
     description:
       "Vi lander og vender blikket indad. Du mærker, hvor du står lige nu — og sætter intentionen for din blooming era.",
   },
@@ -53,6 +54,7 @@ const modules: Module[] = [
     keyword: "Frihed",
     titleStart: "Giv",
     titleAccent: "slip",
+    tagline: "At frigøre dig selv",
     description:
       "Vi slipper det, der ikke længere tjener dig. Gamle mønstre, forventninger og spændinger får lov at gå, så du kan sætte dig selv fri.",
   },
@@ -64,6 +66,7 @@ const modules: Module[] = [
     keyword: "Lyst",
     titleStart: "Tænd din",
     titleAccent: "gnist",
+    tagline: "At vække din lyst",
     description:
       "Vi vækker lysten. Gennem krop, sanser og bevægelse tænder vi den livsglæde, der får dig til at gløde indefra.",
   },
@@ -75,6 +78,7 @@ const modules: Module[] = [
     keyword: "Udtryk",
     titleStart: "Find din",
     titleAccent: "stemme",
+    tagline: "At træde ind i dit eget unikke udtryk",
     description:
       "Du tør træde frem i dit eget unikke udtryk. Ikke mindre, ikke pænere — bare dig, helt og fuldt.",
   },
@@ -86,19 +90,58 @@ const modules: Module[] = [
     keyword: "Kraft",
     titleStart: "Ej din",
     titleAccent: "power",
+    tagline: "At stå ved den, du er",
     description:
       "Du står ved den, du er. Vi samler trådene og sætter retningen for det drømmeliv, du nu er klar til at skabe.",
   },
 ];
 
 const included = [
-  "5 moduler med Living Yolates, refleksion og fællesskab",
-  "Afsluttende retreat",
+  "5 søndage på husbåden, kl. 10–17",
+  "Afsluttende retreat 18.–20. juni",
+  "Nærende frokostskål og lækre drikke hver søndag",
+  "Din journal, der følger dig gennem fire måneder",
+  "Adgang til Living Yolates Circle",
   "Et lille fællesskab på maks. 12 deltagere",
-  "Guidning fra Line K og Paula hele vejen",
 ];
 
-function SignupButton({
+const retreat = {
+  dates: "18.–20. juni 2027",
+  titleStart: "Følg dit",
+  titleAccent: "hjerte",
+  tagline: "At leve i kontakt med din intuition",
+};
+
+// Programme for the first Sunday.
+const sampleDay = [
+  { time: "10.00", activity: "Cirkel", detail: "Meditation, navn og følelse" },
+  { time: "11.00", activity: "Bevægelse", detail: "Living Yolates" },
+  { time: "12.45", activity: "Stilhed", detail: "Silent og dagbog" },
+  { time: "13.00", activity: "Frokost på vandet", detail: "Nærende frokostskål og lækre drikke" },
+  { time: "14.00", activity: "Stræk og stilhed", detail: "Stræk og massage" },
+  { time: "14.15", activity: "Sharing circle", detail: "Vi deler det, der rører sig" },
+  { time: "16.00", activity: "Pause", detail: "Snack, te og tis" },
+  { time: "16.15", activity: "Sharing circle", detail: "Vi samler dagen og lander" },
+  { time: "17.00", activity: "Tak for i dag", detail: "" },
+];
+
+const forWhom = [
+  "Du mærker, at noget nyt vil frem — men ved endnu ikke helt hvad.",
+  "Du længes efter at mærke dig selv, din krop og din lyst igen.",
+  "Du er klar til at give slip på det, der holder dig tilbage.",
+  "Du savner et trygt fællesskab, hvor du kan være helt dig.",
+];
+
+const takeHome = [
+  "En dybere kontakt til dig selv, din krop og din intuition",
+  "Living Yolates som en praksis, du kan vende tilbage til",
+  "Din journal fuld af refleksioner, indsigter og drømme",
+  "En klar intention og retning for dit drømmeliv",
+  "Et fællesskab, der har fulgt dig hele vejen",
+];
+
+
+function BookingButton({
   href,
   variant = "light",
 }: {
@@ -115,7 +158,7 @@ function SignupButton({
       href={href}
       className={`inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      Sikr din plads
+      Book gratis afklaringssamtale
       <span aria-hidden="true">→</span>
     </a>
   );
@@ -148,7 +191,7 @@ export default function BloomingEraPage() {
 
           <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24 lg:px-12">
             <p className="animate-unfold text-xs tracking-[0.32em] uppercase opacity-80">
-              Et transformerende forløb · Foråret 2027
+              Et transformerende forløb · Februar–juni 2027
             </p>
             <h1
               id="hero-title"
@@ -162,12 +205,12 @@ export default function BloomingEraPage() {
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-6 [animation-delay:500ms] sm:flex-row sm:items-center sm:gap-10">
-              <SignupButton href="#tilmelding" />
+              <BookingButton href="#afklaring" />
               <dl className="flex gap-8 text-sm">
                 <div>
-                  <dt className="sr-only">Moduler</dt>
+                  <dt className="sr-only">Søndage</dt>
                   <dd>
-                    <span className="font-serif text-3xl">5</span> moduler
+                    <span className="font-serif text-3xl">5</span> søndage
                   </dd>
                 </div>
                 <div>
@@ -208,9 +251,13 @@ export default function BloomingEraPage() {
             <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-earth/80">
               <p>
                 Blooming Era er for dig, der mærker, at noget nyt vil frem. Over
-                fem søndage og et afsluttende retreat giver du dig selv rum til
-                at lande i kroppen, lytte indad og tage de næste skridt mod det
-                liv, du drømmer om.
+                fem søndage på husbåden og et afsluttende retreat i juni giver
+                du dig selv rum til at lande i kroppen, lytte indad og tage de
+                næste skridt mod det liv, du drømmer om.
+              </p>
+              <p>
+                Undervejs følger du dine refleksioner i din journal, som bliver
+                din trofaste ven gennem de fire måneder.
               </p>
               <p>
                 Vi er kun 12 i gruppen. Det giver tid til dig, tryghed til at
@@ -250,7 +297,78 @@ export default function BloomingEraPage() {
               pilates mødes med åndedræt, nærvær og refleksion. Det er bevægelse,
               der styrker kroppen og åbner for det, der bor indeni.
             </p>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-earth/80">
+              Som deltager får du også adgang til{" "}
+              <strong className="font-medium text-earth">
+                Living Yolates Circle
+              </strong>
+              .
+            </p>
           </div>
+        </section>
+
+        {/* A Blooming Sunday */}
+        <section
+          aria-labelledby="sunday-title"
+          className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 md:grid-cols-12 md:py-36 lg:px-12"
+        >
+          <div className="reveal md:col-span-5">
+            <div className="md:sticky md:top-12">
+              <p className="text-xs tracking-[0.28em] text-clay uppercase">
+                Kl. 10–17 på husbåden
+              </p>
+              <h2
+                id="sunday-title"
+                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+              >
+                En Blooming-<em>søndag</em>
+              </h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-earth/80">
+                Dagen starter kl. 10 på husbåden. Vi bevæger os sammen,
+                grounder, giver slip og tuner ind på dagens tema. Midt på dagen
+                spiser vi en nærende frokost på vandet.
+              </p>
+              <p className="mt-5 max-w-md leading-relaxed text-earth/65">
+                Sådan ser den første søndag ud:
+              </p>
+            </div>
+          </div>
+
+          <ol className="reveal md:col-span-6 md:col-start-7">
+            {sampleDay.map((slot, index) => (
+              <li
+                key={`${slot.time}-${index}`}
+                className="relative grid grid-cols-[4.5rem_1fr] gap-4 pb-8 last:pb-0 sm:grid-cols-[5.5rem_1fr]"
+              >
+                {/* Thread connecting the day */}
+                {index < sampleDay.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 bottom-0 left-[5.5rem] w-px bg-earth/15 sm:left-[6.5rem]"
+                  />
+                )}
+                <span className="pt-0.5 font-serif text-2xl text-stone tabular-nums">
+                  {slot.time}
+                </span>
+                <div className="relative pl-8">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-2.5 -left-[0.3rem] size-2.5 rounded-full ${
+                      slot.activity.startsWith("Frokost")
+                        ? "bg-clay"
+                        : "bg-linen ring-1 ring-clay"
+                    }`}
+                  />
+                  <p className="font-serif text-2xl text-earth sm:text-3xl">
+                    {slot.activity}
+                  </p>
+                  {slot.detail && (
+                    <p className="mt-1 text-earth/65">{slot.detail}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* Dates — the journey from seed to full bloom */}
@@ -270,8 +388,9 @@ export default function BloomingEraPage() {
               Fem søndage. <em>Én ny æra.</em>
             </h2>
             <p className="mx-auto mt-6 max-w-lg leading-relaxed text-earth/75">
-              Hver tredje søndag fra den 28. februar folder du dig lidt mere
-              ud — fra frø til fuld blomst. Tid og sted oplyses ved tilmelding.
+              Hver søndag er et retreat i sig selv, fra kl. 10 til 17 på
+              husbåden. Fra den 28. februar folder du dig lidt mere ud for hver
+              gang — fra frø til fuld blomst.
             </p>
           </div>
 
@@ -344,6 +463,9 @@ export default function BloomingEraPage() {
                     <span className="sr-only">Modul {module.number}: </span>
                     {module.titleStart} <em>{module.titleAccent}</em>
                   </h3>
+                  <p className="mt-3 font-serif text-xl text-earth/70 italic">
+                    {module.tagline}
+                  </p>
                   <p className="mt-4 max-w-md text-lg leading-relaxed text-earth/75">
                     {module.description}
                   </p>
@@ -361,14 +483,14 @@ export default function BloomingEraPage() {
                 </span>
                 <div>
                   <p className="text-xs tracking-[0.28em] uppercase opacity-70">
-                    Afslutning · Dato følger · Inkluderet i prisen
+                    Afsluttende retreat · {retreat.dates} · Inkluderet i prisen
                   </p>
                   <h3 className="mt-3 font-serif text-4xl leading-none sm:text-5xl">
-                    Retreat — <em>i fuld blomst</em>
+                    {retreat.titleStart} <em>{retreat.titleAccent}</em>
                   </h3>
                   <p className="mt-4 max-w-lg text-lg leading-relaxed text-linen/80">
-                    Vi runder forløbet af med et retreat, hvor alt det, du har
-                    sået, får lov at blomstre.
+                    {retreat.tagline}. Tre dage, hvor alt det, du har sået,
+                    får lov at blomstre.
                   </p>
                 </div>
               </div>
@@ -391,7 +513,7 @@ export default function BloomingEraPage() {
           />
           <div className="reveal mx-auto max-w-3xl px-5 py-32 text-center sm:px-8 md:py-44">
             <p className="text-xs tracking-[0.28em] uppercase opacity-80">
-              Inkluderet i prisen
+              {retreat.dates} · Inkluderet i prisen
             </p>
             <h2
               id="retreat-title"
@@ -400,9 +522,55 @@ export default function BloomingEraPage() {
               Et retreat at <em>blomstre</em> i
             </h2>
             <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-linen/85">
-              Forløbet slutter med dage væk fra hverdagen, hvor vi samler alt
-              det, du har lært — i kroppen, i naturen og i fællesskab.
+              Forløbet slutter med tre dage væk fra hverdagen. Temaet er{" "}
+              <em>Følg dit hjerte</em> — at leve i kontakt med din intuition og
+              samle alt det, du har lært, i kroppen, i naturen og i fællesskab.
             </p>
+          </div>
+        </section>
+
+        {/* Who it is for & what you take home */}
+        <section aria-label="Er Blooming Era noget for dig?" className="bg-sand/60">
+          <div className="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-20 md:py-32 lg:px-12">
+            <div className="reveal">
+              <p className="text-xs tracking-[0.28em] text-olive uppercase">
+                Er det noget for dig?
+              </p>
+              <h2 className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                Hvem er Blooming Era <em>til?</em>
+              </h2>
+              <ul className="mt-10 space-y-6">
+                {forWhom.map((item) => (
+                  <li
+                    key={item}
+                    className="border-t border-earth/15 pt-6 font-serif text-2xl leading-snug text-earth"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="reveal">
+              <p className="text-xs tracking-[0.28em] text-clay uppercase">
+                Efter forløbet
+              </p>
+              <h2 className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                Hvad tager du med <em>hjem?</em>
+              </h2>
+              <ul className="mt-10 space-y-6">
+                {takeHome.map((item) => (
+                  <li key={item} className="flex gap-5 border-t border-earth/15 pt-6">
+                    <span aria-hidden="true" className="text-clay">
+                      ✦
+                    </span>
+                    <span className="text-lg leading-relaxed text-earth/85">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -465,11 +633,43 @@ export default function BloomingEraPage() {
                 ))}
               </ul>
               <div>
-                <SignupButton href={programme.signupHref} variant="dark" />
+                <BookingButton href="#afklaring" variant="dark" />
                 <p className="mt-4 text-sm text-earth/65">
-                  Skriv til os, så vender vi tilbage med alt det praktiske.
+                  Første skridt er en gratis og uforpligtende
+                  afklaringssamtale.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Discovery call */}
+        <section
+          id="afklaring"
+          aria-labelledby="discovery-title"
+          className="scroll-mt-8 px-5 pb-24 sm:px-8 md:pb-36 lg:px-12"
+        >
+          <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-12">
+            <div className="reveal md:col-span-4">
+              <div className="md:sticky md:top-12">
+                <p className="text-xs tracking-[0.28em] text-clay uppercase">
+                  Gratis · Uforpligtende
+                </p>
+                <h2
+                  id="discovery-title"
+                  className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+                >
+                  Book en gratis <em>afklaringssamtale</em>
+                </h2>
+                <p className="mt-6 max-w-sm leading-relaxed text-earth/75">
+                  Før du sikrer din plads, tager vi en snak om, hvor du er, og
+                  om Blooming Era er det rigtige for dig lige nu. Fortæl os
+                  lidt om dig — så ringer vi dig op.
+                </p>
+              </div>
+            </div>
+            <div className="md:col-span-7 md:col-start-6">
+              <DiscoveryCallForm />
             </div>
           </div>
         </section>
