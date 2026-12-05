@@ -10,7 +10,9 @@ import {
   bloomingEra,
   formatKr,
   type CheckoutState,
+  getPricing,
   type PaymentPlan,
+  type Pricing,
 } from "./programme";
 
 /** Stripe requires a checkout to stay open for at least 30 minutes. */
@@ -33,11 +35,22 @@ async function siteOrigin(): Promise<string> {
 
 function sessionParams(
   plan: PaymentPlan,
+  pricing: Pricing,
   origin: string,
   expiresAt: Date,
 ): Stripe.Checkout.SessionCreateParams {
-  const metadata = { programme: bloomingEra.id, plan };
-  const [firstInstalment, ...laterInstalments] = bloomingEra.instalmentsOre;
+  const [firstInstalment, ...laterInstalments] = pricing.instalmentsOre;
+  // The webhook reads the agreed amounts from here, so a later price change
+  // never alters what an existing customer pays.
+  const metadata = {
+    programme: bloomingEra.id,
+    plan,
+    early_bird: String(pricing.earlyBird),
+    total_ore: String(
+      plan === "full" ? pricing.fullOre : pricing.instalmentTotalOre,
+    ),
+    instalments_ore: pricing.instalmentsOre.join(","),
+  };
 
   const shared = {
     mode: "payment",
@@ -58,10 +71,10 @@ function sessionParams(
           quantity: 1,
           price_data: {
             currency: bloomingEra.currency,
-            unit_amount: bloomingEra.priceOre,
+            unit_amount: pricing.fullOre,
             product_data: {
               name: bloomingEra.name,
-              description: bloomingEra.description,
+              description: `${bloomingEra.description}. Inkl. ${formatKr(bloomingEra.discountOre)} rabat.`,
             },
           },
         },
@@ -81,7 +94,7 @@ function sessionParams(
           currency: bloomingEra.currency,
           unit_amount: firstInstalment,
           product_data: {
-            name: `${bloomingEra.name} – rate 1 af ${bloomingEra.instalmentsOre.length}`,
+            name: `${bloomingEra.name} – rate 1 af ${pricing.instalmentsOre.length}`,
             description: bloomingEra.description,
           },
         },
@@ -90,7 +103,7 @@ function sessionParams(
     payment_intent_data: { metadata, setup_future_usage: "off_session" },
     custom_text: {
       submit: {
-        message: `Dit kort gemmes sikkert hos Stripe, og de næste ${laterInstalments.length} rater på ${laterInstalments.map(formatKr).join(" og ")} trækkes automatisk med én måneds mellemrum.`,
+        message: `Dit kort gemmes sikkert hos Stripe, og de næste ${laterInstalments.length} rater à ${formatKr(laterInstalments[0])} trækkes automatisk med én måneds mellemrum. I alt ${formatKr(pricing.instalmentTotalOre)}.`,
       },
     },
   };
@@ -121,7 +134,7 @@ export async function startCheckout(
 
     const expiresAt = new Date(Date.now() + CHECKOUT_MINUTES * 60_000);
     const session = await stripe.checkout.sessions.create(
-      sessionParams(plan, await siteOrigin(), expiresAt),
+      sessionParams(plan, getPricing(Date.now()), await siteOrigin(), expiresAt),
     );
 
     const { error } = await supabase.from("programme_bookings").insert({

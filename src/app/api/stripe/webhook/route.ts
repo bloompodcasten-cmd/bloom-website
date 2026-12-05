@@ -131,8 +131,20 @@ async function scheduleLaterInstalments(
     throw new Error(`Payment ${paymentIntentId} has no payment method.`);
   }
 
+  const instalments = (session.metadata?.instalments_ore ?? "")
+    .split(",")
+    .map(Number);
+  const totalOre = Number(session.metadata?.total_ore);
+  if (instalments.length < 2 || instalments.some((n) => !(n > 0)) || !(totalOre > 0)) {
+    throw new Error(`Checkout ${session.id} has no instalment plan.`);
+  }
+
   const productId = await ensureProduct(stripe);
-  const metadata = { programme: bloomingEra.id, booking_id: bookingId };
+  const metadata = {
+    programme: bloomingEra.id,
+    booking_id: bookingId,
+    total_ore: String(totalOre),
+  };
   const startDate = new Date();
   startDate.setMonth(startDate.getMonth() + 1);
 
@@ -146,7 +158,7 @@ async function scheduleLaterInstalments(
         collection_method: "charge_automatically",
         default_payment_method: paymentMethod,
       },
-      phases: bloomingEra.instalmentsOre.slice(1).map((amount) => ({
+      phases: instalments.slice(1).map((amount) => ({
         items: [
           {
             quantity: 1,
@@ -186,7 +198,9 @@ async function recordInstalment(
   invoice: Stripe.Invoice,
   outcome: "paid" | "failed",
 ) {
-  const bookingId = invoice.parent?.subscription_details?.metadata?.booking_id;
+  const scheduleMetadata = invoice.parent?.subscription_details?.metadata;
+  const bookingId = scheduleMetadata?.booking_id;
+  const totalOre = Number(scheduleMetadata?.total_ore);
   if (!bookingId) return;
 
   if (outcome === "failed") {
@@ -213,7 +227,7 @@ async function recordInstalment(
   await updateBooking(supabase, bookingId, {
     amount_paid_ore: amountPaid,
     stripe_paid_invoice_ids: [...booking.stripe_paid_invoice_ids, invoice.id],
-    status: amountPaid >= bloomingEra.priceOre ? "completed" : "instalments_active",
+    status: totalOre > 0 && amountPaid >= totalOre ? "completed" : "instalments_active",
     updated_at: new Date().toISOString(),
   });
 }

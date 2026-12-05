@@ -10,7 +10,7 @@ import valleyView from "@/assets/images/valley-view.jpg";
 import dancingDoorway from "@/assets/images/dancing-doorway.jpg";
 import movementDoorway from "@/assets/images/movement-doorway.jpg";
 import movementTogether from "@/assets/images/movement-together.jpg";
-import { bloomingEra, formatKr } from "./programme";
+import { bloomingEra, discountedPriceOre, formatKr } from "./programme";
 
 export const metadata: Metadata = {
   title: "Blooming Era",
@@ -641,6 +641,13 @@ export default function BloomingEraPage() {
               </p>
               <p className="mt-2 text-sm text-earth/70">
                 Inkl. alle moduler og afsluttende retreat
+              </p>
+              <p className="mt-6 inline-block border-l-2 border-clay pl-4 text-earth/85">
+                Betal på én gang og spar{" "}
+                {formatKr(bloomingEra.discountOre)} Du betaler kun{" "}
+                <strong className="font-medium text-earth">
+                  {formatKr(discountedPriceOre)}
+                </strong>
               </p>
             </div>
 

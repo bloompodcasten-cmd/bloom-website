@@ -6,26 +6,36 @@ import {
   bloomingEra,
   formatKr,
   type CheckoutState,
+  type Pricing,
 } from "@/app/blooming-era/programme";
+import { usePricing } from "@/app/blooming-era/use-pricing";
 
 const initialState: CheckoutState = {};
 
-const [firstInstalment, ...laterInstalments] = bloomingEra.instalmentsOre;
+function describeOptions(pricing: Pricing) {
+  const [first, ...later] = pricing.instalmentsOre;
+  const equal = later.every((amount) => amount === first);
+  const count = pricing.instalmentsOre.length;
 
-const options = [
-  {
-    plan: "full",
-    title: "Betal hele beløbet",
-    amount: formatKr(bloomingEra.priceOre),
-    detail: "Én samlet betaling.",
-  },
-  {
-    plan: "instalments",
-    title: `Betal i ${bloomingEra.instalmentsOre.length} rater`,
-    amount: `${formatKr(firstInstalment)} nu`,
-    detail: `Derefter ${laterInstalments.map(formatKr).join(" og ")} med én måneds mellemrum. Kun kort.`,
-  },
-] as const;
+  return [
+    {
+      plan: "full",
+      title: "Betal på én gang",
+      amount: formatKr(pricing.fullOre),
+      detail: `Spar ${formatKr(bloomingEra.discountOre)} (normalpris ${formatKr(bloomingEra.priceOre)})`,
+    },
+    {
+      plan: "instalments",
+      title: `Betal i ${count} rater`,
+      amount: equal
+        ? `${count} × ${formatKr(first)}`
+        : `I alt ${formatKr(pricing.instalmentTotalOre)}`,
+      detail: equal
+        ? `Første rate nu, derefter ${later.length} rater med én måneds mellemrum. Kun kort.`
+        : `${formatKr(first)} nu, derefter ${later.length} × ${formatKr(later[0])} med én måneds mellemrum. Kun kort.`,
+    },
+  ] as const;
+}
 
 /** Two buttons that send the visitor to Stripe Checkout. */
 export function SeatCheckout() {
@@ -34,6 +44,8 @@ export function SeatCheckout() {
     initialState,
   );
   const messageRef = useRef<HTMLParagraphElement>(null);
+  const pricing = usePricing();
+  const options = describeOptions(pricing);
 
   useEffect(() => {
     if (state.message) messageRef.current?.focus();
@@ -45,6 +57,13 @@ export function SeatCheckout() {
         <legend className="mb-5 text-xs tracking-[0.28em] text-clay uppercase">
           Sikr din plads
         </legend>
+        {pricing.earlyBird && (
+          <p className="mb-1 font-serif text-2xl text-earth sm:col-span-2 sm:text-3xl">
+            Tilmeld dig senest {bloomingEra.earlyBirdLabel} og{" "}
+            <em>spar {formatKr(bloomingEra.discountOre)}</em> – også når du
+            betaler i rater.
+          </p>
+        )}
         {options.map((option) => (
           <button
             key={option.plan}
