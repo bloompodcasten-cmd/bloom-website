@@ -1,0 +1,43 @@
+import Link from "next/link";
+
+const navItems = [
+  { href: "#blooming", label: "Blooming" },
+  { href: "#retreats", label: "Retreats" },
+  { href: "#podcast", label: "Podcast" },
+  { href: "#om-bloom", label: "Om BLOOM" },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="absolute inset-x-0 top-0 z-20">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 text-linen sm:px-8 lg:px-12">
+        <Link
+          href="/"
+          className="font-serif text-3xl tracking-[0.18em] italic sm:text-4xl"
+          aria-label="BLOOM – til forsiden"
+        >
+          BLOOM
+        </Link>
+
+        <nav aria-label="Hovedmenu">
+          <ul className="flex items-center gap-5 text-[0.7rem] tracking-[0.22em] uppercase sm:gap-8 sm:text-xs">
+            {navItems.map((item) => (
+              <li
+                key={item.href}
+                // Keep the mobile header calm: only the podcast link on small screens.
+                className={item.href === "#podcast" ? "" : "hidden md:block"}
+              >
+                <a
+                  href={item.href}
+                  className="opacity-85 transition-opacity duration-300 hover:opacity-100"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

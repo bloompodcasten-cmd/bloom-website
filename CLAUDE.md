@@ -49,6 +49,8 @@ expressive layouts, strong visual hierarchy, excellent mobile experience.
 - **Tailwind CSS** – styling
 - **Supabase** – database, auth and backend
 - **Vercel** – hosting and automatic deployment from GitHub
+  (project under the "Bloom Podcasten" team, live at https://bloom-website-t3s4.vercel.app;
+  Hobby plan for now — Pro is required before commercial launch)
 - **GitHub** – version control: `bloompodcasten-cmd/bloom-website`, branch `main`
 
 ## Development rules
