@@ -240,7 +240,7 @@ export default function BloomingEraPage() {
 
           <div className="relative mx-auto -mt-16 w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24 md:-mt-28 lg:px-12">
             <p className="animate-unfold text-xs tracking-[0.32em] uppercase opacity-80">
-              Et transformerende forløb + et integrerende retreat · Februar–juni 2027
+              Et transformerende forløb på husbåd + et integrerende retreat på magiske Möllan · Februar–juni 2027
             </p>
             <h1
               id="hero-title"
