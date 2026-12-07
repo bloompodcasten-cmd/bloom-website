@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { BloomStage } from "@/components/bloom-stage";
 import { DiscoveryCallForm } from "@/components/discovery-call-form";
+import { LoopingVideo } from "@/components/looping-video";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import retreatWindow from "@/assets/images/retreat-window.jpg";
-import valleyView from "@/assets/images/valley-view.jpg";
-import dancingDoorway from "@/assets/images/dancing-doorway.jpg";
-import movementDoorway from "@/assets/images/movement-doorway.jpg";
-import movementTogether from "@/assets/images/movement-together.jpg";
+import cosmosHand from "@/assets/images/cosmos-hand.jpg";
+import fruitTable from "@/assets/images/fruit-table.jpg";
+import handOnMoss from "@/assets/images/hand-on-moss.jpg";
+import houseboatRoom from "@/assets/images/houseboat-room.jpg";
+import lineAndPaula from "@/assets/images/line-and-paula-wide.jpg";
+import soupTable from "@/assets/images/soup-table.jpg";
+import yogaForestDeck from "@/assets/images/yoga-forest-deck.jpg";
 import { bloomingEra, discountedPriceOre, formatKr } from "./programme";
 
 export const metadata: Metadata = {
@@ -145,6 +148,22 @@ const takeHome = [
 ];
 
 
+/** Small moments that set the mood: photos and silent looping clips. */
+type Glimpse =
+  | { kind: "image"; src: StaticImageData; alt: string }
+  | { kind: "video"; name: string; alt: string };
+
+const glimpses: Glimpse[] = [
+  { kind: "video", name: "houseboat-hall", alt: "Lyset falder ind i husbådens sal, hvor måtter og puder ligger klar ud mod vandet." },
+  { kind: "image", src: houseboatRoom, alt: "Husbådens sal med puder på gulvet, grene og krystaller, og tændte lys på bordet." },
+  { kind: "video", name: "tea-on-bench", alt: "To kopper te og en skål nødder på en bænk i solen." },
+  { kind: "image", src: fruitTable, alt: "Mandler, valnødder, druer og æbler på et træbord i solen ved vinduet." },
+  { kind: "image", src: handOnMoss, alt: "En hånd hviler på blødt, solbeskinnet mos mellem stenene." },
+  { kind: "video", name: "journal-writing", alt: "En deltager skriver i sin journal på måtten." },
+  { kind: "image", src: cosmosHand, alt: "En hånd i en vinrød strik holder en lyserød cosmosblomst." },
+  { kind: "video", name: "plate-by-water", alt: "En tallerken med frugt sættes på bryggen ved det glitrende vand." },
+];
+
 type Tone = "light" | "dark";
 
 /** Primary call to action: go straight to payment. */
@@ -200,23 +219,26 @@ export default function BloomingEraPage() {
         {/* Hero */}
         <section
           aria-labelledby="hero-title"
-          className="relative flex min-h-dvh items-end overflow-hidden bg-earth text-linen"
+          className="relative overflow-hidden bg-earth text-linen"
         >
-          <Image
-            src={valleyView}
-            alt="En kvinde læner sig ud over en stenmur og ser ud over en grøn dal i eftermiddagssolen."
-            placeholder="blur"
-            preload
-            fill
-            sizes="100vw"
-            className="object-cover object-[75%_70%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/40"
-          />
+          {/* The photo stands on its own so the title never covers their faces. */}
+          <div className="relative h-[68svh] md:h-[88svh]">
+            <Image
+              src={lineAndPaula}
+              alt="Line K og Paula krammer hinanden og smiler ved en skovsø."
+              placeholder="blur"
+              preload
+              fill
+              sizes="100vw"
+              className="object-cover object-[50%_30%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent via-40% to-earth"
+            />
+          </div>
 
-          <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24 lg:px-12">
+          <div className="relative mx-auto -mt-16 w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24 md:-mt-28 lg:px-12">
             <p className="animate-unfold text-xs tracking-[0.32em] uppercase opacity-80">
               Et transformerende forløb · Februar–juni 2027
             </p>
@@ -293,13 +315,11 @@ export default function BloomingEraPage() {
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden md:col-span-5 md:col-start-8">
-            <Image
-              src={movementTogether}
-              alt="En gruppe kvinder bevæger sig frit sammen i en åben dør med udsigt til en grøn eng."
-              placeholder="blur"
-              fill
-              sizes="(max-width: 768px) 90vw, 28rem"
-              className="object-cover object-[50%_60%]"
+            <LoopingVideo
+              src="/videos/dance-window.mp4"
+              poster="/videos/dance-window-poster.jpg"
+              label="Kvinder danser frit ved husbådens vinduer med udsigt over vandet."
+              className="absolute inset-0 size-full object-cover"
             />
           </div>
         </section>
@@ -309,12 +329,12 @@ export default function BloomingEraPage() {
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-12 md:gap-16 md:py-32 lg:px-12">
             <div className="relative aspect-[4/5] overflow-hidden md:col-span-6">
               <Image
-                src={movementDoorway}
-                alt="Deltagere i bevægelse i en træsal med store, åbne døre ud mod en eng i efterårslys."
+                src={yogaForestDeck}
+                alt="Kvinder bevæger sig med armene udstrakt på en terrasse ud mod en grøn birkeskov."
                 placeholder="blur"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-[50%_65%]"
+                className="object-cover object-[50%_60%]"
               />
             </div>
             <div className="reveal md:col-span-5 md:col-start-8">
@@ -366,12 +386,12 @@ export default function BloomingEraPage() {
               </p>
               <div className="relative mt-10 aspect-[4/5] w-full max-w-sm overflow-hidden">
                 <Image
-                  src={dancingDoorway}
-                  alt="En kvinde danser med lukkede øjne i en åben dør, mens gruppen bevæger sig bag hende."
+                  src={soupTable}
+                  alt="Frokost på husbåden: gul suppe, brød, bløde æg og stearinlys mellem efterårsblade."
                   placeholder="blur"
                   fill
                   sizes="(max-width: 768px) 90vw, 24rem"
-                  className="object-cover object-[50%_55%]"
+                  className="object-cover object-[45%_50%]"
                 />
               </div>
               <p className="mt-8 max-w-md leading-relaxed text-earth/65">
@@ -415,6 +435,41 @@ export default function BloomingEraPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* Glimpses from the houseboat */}
+        <section aria-labelledby="glimpses-title" className="px-5 pb-24 sm:px-8 md:pb-36 lg:px-12">
+          <h2 id="glimpses-title" className="sr-only">
+            Glimt fra husbåden
+          </h2>
+          <ul className="reveal mx-auto grid max-w-7xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            {glimpses.map((glimpse, index) => (
+              <li
+                key={glimpse.kind === "image" ? glimpse.alt : glimpse.name}
+                className={`relative aspect-[4/5] overflow-hidden ${
+                  index % 2 === 1 ? "md:translate-y-10" : ""
+                }`}
+              >
+                {glimpse.kind === "image" ? (
+                  <Image
+                    src={glimpse.src}
+                    alt={glimpse.alt}
+                    placeholder="blur"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <LoopingVideo
+                    src={`/videos/${glimpse.name}.mp4`}
+                    poster={`/videos/${glimpse.name}-poster.jpg`}
+                    label={glimpse.alt}
+                    className="absolute inset-0 size-full object-cover"
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Dates — the journey from seed to full bloom */}
@@ -549,13 +604,11 @@ export default function BloomingEraPage() {
           aria-labelledby="retreat-title"
           className="relative isolate overflow-hidden bg-earth text-linen"
         >
-          <Image
-            src={retreatWindow}
-            alt="Varmt eftermiddagslys falder gennem et åbent vindue med vinranker ind på et bord."
-            placeholder="blur"
-            fill
-            sizes="100vw"
-            className="-z-10 object-cover opacity-45"
+          <LoopingVideo
+            src="/videos/harbour-swim.mp4"
+            poster="/videos/harbour-swim-poster.jpg"
+            label="En kvinde svømmer i det kolde havnevand ved husbåden."
+            className="absolute inset-0 -z-10 size-full object-cover opacity-45"
           />
           <div className="reveal mx-auto max-w-3xl px-5 py-32 text-center sm:px-8 md:py-44">
             <p className="text-xs tracking-[0.28em] uppercase opacity-80">
