@@ -37,7 +37,8 @@ type Module = {
   titleStart: string;
   titleAccent: string;
   tagline: string;
-  description: string;
+  /** One entry per paragraph. */
+  description: string[];
 };
 
 const modules: Module[] = [
@@ -50,8 +51,11 @@ const modules: Module[] = [
     titleStart: "Kom",
     titleAccent: "hjem",
     tagline: "At vende blikket indad",
-    description:
-      "Vi lander og vender blikket indad. Du mærker, hvor du står lige nu — og sætter intentionen for din blooming era.",
+    description: [
+      "Første dag handler om at give dig selv plads til at stoppe op, trække vejret og mærke dig selv – måske på en måde, du ikke har gjort længe.",
+      "Vi bevæger os fra hovedet og ned i kroppen, skaber ro til at lytte indad og mærke, hvad der rører sig i dig lige nu.",
+      "Du får mulighed for at genopdage forbindelsen til dig selv, mærke dine behov og længsler og blive mere klar på, hvad der føles vigtigt i dit liv.",
+    ],
   },
   {
     number: "02",
@@ -61,9 +65,12 @@ const modules: Module[] = [
     keyword: "Frihed",
     titleStart: "Giv",
     titleAccent: "slip",
-    tagline: "At frigøre dig selv",
-    description:
-      "Vi slipper det, der ikke længere tjener dig. Gamle mønstre, forventninger og spændinger får lov at gå, så du kan sætte dig selv fri.",
+    tagline: "At frigøre sig selv",
+    description: [
+      "Vi sætter fokus på de bevidste og ubevidste historier, overbevisninger og mønstre, vi bærer med os, og som måske holder os tilbage fra at leve det liv, vi inderst inde ønsker.",
+      "Vi arbejder med at blive bevidste om de begrænsninger, vi ubevidst har skabt for os selv, og begynder at løsne grebet om det, der ikke længere tjener os.",
+      "Vi åbner op for følelsen af, at alt er muligt, når vi slipper de begrænsninger, vi har skabt for os selv, og begynder at stole på vores egen kraft.",
+    ],
   },
   {
     number: "03",
@@ -73,9 +80,12 @@ const modules: Module[] = [
     keyword: "Lyst",
     titleStart: "Tænd din",
     titleAccent: "gnist",
-    tagline: "At vække din lyst",
-    description:
-      "Vi vækker lysten. Gennem krop, sanser og bevægelse tænder vi den livsglæde, der får dig til at gløde indefra.",
+    tagline: "At vække lysten",
+    description: [
+      "Vi inviterer mere livsglæde, frihed og lethed ind og vækker den legende, nysgerrige og kreative side af os selv. Vi vækker vores indre barn og giver plads til at udforske nye sider af os selv.",
+      "Gennem dans og intuitiv bevægelse vækker vi vores hjertes længsler og åbner op for drømme, leg, kreativitet og livsfuldhed.",
+      "Vi mærker, hvad der tænder os, vækker vores begejstring og giver os energi. Vi genfinder troen på os selv og modet til at følge det, der kalder på os – og bliver medskabere af et liv, der føles som vores eget.",
+    ],
   },
   {
     number: "04",
@@ -86,8 +96,9 @@ const modules: Module[] = [
     titleStart: "Find din",
     titleAccent: "stemme",
     tagline: "At træde ind i dit eget unikke udtryk",
-    description:
+    description: [
       "Du tør træde frem i dit eget unikke udtryk. Ikke mindre, ikke pænere — bare dig, helt og fuldt.",
+    ],
   },
   {
     number: "05",
@@ -98,8 +109,9 @@ const modules: Module[] = [
     titleStart: "Ej din",
     titleAccent: "power",
     tagline: "At stå ved den, du er",
-    description:
+    description: [
       "Du står ved den, du er. Vi samler trådene og sætter retningen for det drømmeliv, du nu er klar til at skabe.",
+    ],
   },
 ];
 
@@ -249,8 +261,10 @@ export default function BloomingEraPage() {
               Blooming <em>Era</em>
             </h1>
             <p className="mt-8 max-w-lg animate-unfold text-lg leading-relaxed opacity-90 [animation-delay:350ms]">
-              Find dig selv og skab dit drømmeliv — gennem Living Yolates med
-              Line K og Paula.
+              Paula og Line Kristine manglede selv det her forløb – så nu har vi
+              samlet alt, hvad vi har, til dig. Vi bevæger energien gennem Living
+              Yolates og dybt relationelt arbejde, mærker gnisten i maven og
+              lader den vokse derfra. Vi er så klar!
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
@@ -567,9 +581,11 @@ export default function BloomingEraPage() {
                   <p className="mt-3 font-serif text-xl text-earth/70 italic">
                     {module.tagline}
                   </p>
-                  <p className="mt-4 max-w-md text-lg leading-relaxed text-earth/75">
-                    {module.description}
-                  </p>
+                  <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-earth/75">
+                    {module.description.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}
