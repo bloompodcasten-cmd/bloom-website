@@ -222,6 +222,31 @@ function Moment({ moment, sizes }: { moment: Moment; sizes: string }) {
 type Tone = "light" | "dark";
 
 /** Primary call to action: go straight to payment. */
+// The intro text, split into three short, foldable topics.
+const introTopics = [
+  {
+    title: "Hvad er Blooming Era?",
+    paragraphs: [
+      "Blooming Era er en invitation til at stoppe op. Komme til stede på din inderside og skabe forbindelse til dig selv, din intuition og din egen visdom. Et rum, hvor du får mulighed for at mærke, hvad der rører sig i dig, og give plads til det, der gerne vil vokse.",
+      "Vi er kun en lille gruppe, og sammen skaber vi et støttefelt omkring hinanden, hvor der er plads til at være nysgerrig, dele, mærke, udforske og vokse sammen.",
+    ],
+  },
+  {
+    title: "Det skal vi lave sammen",
+    paragraphs: [
+      "Gennem intuitiv bevægelse finder du ind i kroppen og det, du mærker. Gennem dans og leg får du lov til at give slip, bevæge dig frit og lade energien flyde. Med pilates mærker du din egen styrke og passion, og gennem yoga og bevidsthed i dit åndedræt skaber du en dybere forbindelse til dig selv.",
+      "Vi arbejder også med mindset, mentale øvelser og transformerende praksisser, der inviterer dig til at undersøge de overbevisninger, du måske er vokset ind i, men som ikke længere behøver at definere dig. Du får mulighed for at opdage dine indre styrker, se nye muligheder og skabe plads til at handle på det, der kalder på dig.",
+    ],
+  },
+  {
+    title: "Sådan foregår det",
+    paragraphs: [
+      "Forløbet strækker sig over fire måneder med fem moduler på husbåden i Sluseholmen, København, og et integrerende retreat på Möllan i juni. Mellem modulerne får du adgang til Living Yolates Circle, hvor du tager bevægelsen og rummet med dig hjem. For det her er ikke bare et kursus, du gennemfører og lægger fra dig. Det er noget, der flytter ind i dig og bliver en levet del af dig.",
+      "Blooming Era begynder i slutningen af februar, netop som foråret langsomt begynder at spire op af jorden. En tid for åbning, fornyelse og nye begyndelser. Og måske er det også tid til at give noget nyt plads i dig.",
+    ],
+  },
+];
+
 function SignUpButton({ tone = "light" }: { tone?: Tone }) {
   const styles =
     tone === "light"
@@ -328,53 +353,37 @@ export default function BloomingEraPage() {
             >
               Forandring, der begynder <em>indefra</em>
             </h2>
-            <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-earth/80">
-              <p>
-                Nogle gange mærker vi det. En lyst. En impuls. Et indre kald. En
-                fornemmelse af, at noget trækker i os, og at der er noget, vi
-                gerne vil mere af.
-              </p>
-              <p>
-                Blooming Era er en invitation til at stoppe op. Komme til stede
-                på din inderside og skabe forbindelse til dig selv, din
-                intuition og din egen visdom. Et rum, hvor du får mulighed for
-                at mærke, hvad der rører sig i dig, og give plads til det, der
-                gerne vil vokse.
-              </p>
-              <p>
-                Gennem intuitiv bevægelse finder du ind i kroppen og det, du
-                mærker. Gennem dans og leg får du lov til at give slip, bevæge
-                dig frit og lade energien flyde. Med pilates mærker du din egen
-                styrke og passion, og gennem yoga og bevidsthed i dit åndedræt
-                skaber du en dybere forbindelse til dig selv.
-              </p>
-              <p>
-                Vi arbejder også med mindset, mentale øvelser og transformerende
-                praksisser, der inviterer dig til at undersøge de
-                overbevisninger, du måske er vokset ind i, men som ikke længere
-                behøver at definere dig. Du får mulighed for at opdage dine
-                indre styrker, se nye muligheder og skabe plads til at handle på
-                det, der kalder på dig.
-              </p>
-              <p>
-                Forløbet strækker sig over fire måneder med fem moduler på
-                husbåden i Sluseholmen, København, og et integrerende retreat på
-                Möllan i juni. Mellem modulerne får du adgang til Living Yolates
-                Circle, hvor du tager bevægelsen og rummet med dig hjem. For det
-                her er ikke bare et kursus, du gennemfører og lægger fra dig. Det
-                er noget, der flytter ind i dig og bliver en levet del af dig.
-              </p>
-              <p>
-                Vi er kun en lille gruppe, og sammen skaber vi et støttefelt
-                omkring hinanden, hvor der er plads til at være nysgerrig, dele, mærke,
-                udforske og vokse sammen.
-              </p>
-              <p>
-                Blooming Era begynder i slutningen af februar, netop som foråret
-                langsomt begynder at spire op af jorden. En tid for åbning,
-                fornyelse og nye begyndelser. Og måske er det også tid til at
-                give noget nyt plads i dig.
-              </p>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-earth/80">
+              Nogle gange mærker vi det. En lyst. En impuls. Et indre kald. En
+              fornemmelse af, at noget trækker i os, og at der er noget, vi
+              gerne vil mere af.
+            </p>
+
+            <div className="mt-10 max-w-xl border-b border-earth/15">
+              {introTopics.map((topic) => (
+                <details key={topic.title} className="group border-t border-earth/15">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                    <span className="font-serif text-2xl text-earth sm:text-3xl">
+                      {topic.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="grid size-9 shrink-0 place-items-center rounded-full border border-earth/25 text-xl text-earth transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <div className="space-y-4 pb-7 text-lg leading-relaxed text-earth/80">
+                    {topic.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+
+            <div className="mt-10">
+              <SignUpButton tone="dark" />
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden md:col-span-5 md:col-start-8">
