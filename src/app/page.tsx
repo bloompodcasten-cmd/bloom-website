@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import clayFigure from "@/assets/images/clay-figure.jpg";
 import courtyardStillness from "@/assets/images/courtyard-stillness.jpg";
+import lineAndPaula from "@/assets/images/line-and-paula-wide.jpg";
 import morningLinen from "@/assets/images/morning-linen.jpg";
 import tomatoHand from "@/assets/images/tomato-hand.jpg";
 import vineWindow from "@/assets/images/vine-window.jpg";
@@ -147,6 +148,74 @@ export default function Home() {
                 Vi tror på, at forandring begynder i kroppen. I de små pauser,
                 i berøringen, i maden vi deler og samtalerne, hvor vi tør vise
                 os. Derfra kan livet folde sig ud.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* About us */}
+        <section
+          id="om-os"
+          aria-labelledby="about-title"
+          className="scroll-mt-8 bg-linen"
+        >
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1.1fr_1fr] md:gap-20 md:py-32 lg:px-12">
+            <div className="relative aspect-[4/5] overflow-hidden md:sticky md:top-12 md:aspect-auto md:h-[80svh]">
+              <Image
+                src={lineAndPaula}
+                alt="Line K og Paula krammer hinanden og smiler ved en skovsø."
+                placeholder="blur"
+                fill
+                sizes="(max-width: 768px) 100vw, 55vw"
+                className="object-cover object-[50%_30%]"
+              />
+            </div>
+
+            <div className="reveal self-center">
+              <p className="text-xs tracking-[0.28em] text-olive uppercase">
+                Om os
+              </p>
+              <h2
+                id="about-title"
+                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+              >
+                Line K &amp; <em>Paula</em>
+              </h2>
+
+              <div className="mt-10 space-y-6 text-lg leading-relaxed text-earth/80">
+                <p>
+                  Vi mødte hinanden på en bevægelsesuddannelse i 2025, og det
+                  sagde klik. Vi opdagede hurtigt en fælles nysgerrighed på
+                  mennesker, livet og alt det, der foregår under overfladen – og
+                  en lyst til at skabe noget sammen.
+                </p>
+                <p>
+                  Line er mor til to, læser Idræt og Sundhed og arbejder med
+                  bevægelse og kropslighed med en særlig interesse for
+                  forbindelsen mellem krop, sind og trivsel. Paula arbejder med
+                  personlig udvikling og bevægelse og er optaget af, hvordan vi
+                  kan leve mere autentisk og i tættere kontakt med os selv.
+                </p>
+                <p>
+                  Vi startede BLOOM, fordi vi savnede samtaler, der turde blive
+                  lidt længere og gå lidt dybere. Samtaler, hvor vi ikke skal
+                  præstere, fikse os selv eller nå frem til en konklusion, men
+                  tør være nysgerrige på alt det, der gør os menneskelige.
+                </p>
+              </div>
+
+              <blockquote className="mt-12 border-l border-clay/50 pl-6 font-serif text-2xl leading-snug text-earth sm:text-3xl">
+                Hvad sker der, hvis vi holder op med hele tiden at spørge,
+                hvordan vi kan blive mere – og i stedet spørger, hvordan vi kan
+                komme <em className="text-clay">tættere på os selv?</em>
+              </blockquote>
+
+              <p className="mt-12 text-lg leading-relaxed text-earth/80">
+                Vi kommer fra forskellige livsfaser og ser ikke altid tingene
+                ens. Vi tænker højt, udfordrer hinanden og lader samtalerne
+                tage uventede drejninger. Vi vil ikke bare tale om autenticitet
+                og mod – vi øver os i selv at leve det, også når vi endnu ikke
+                har regnet det hele ud.
               </p>
             </div>
           </div>

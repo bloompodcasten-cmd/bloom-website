@@ -19,7 +19,7 @@ import {
 const CHECKOUT_MINUTES = 31;
 
 const NOT_READY =
-  "Betalingen er ikke åbnet endnu. Book en afklaringssamtale, eller skriv til os på mail.";
+  "Betalingen er ikke åbnet endnu. Skriv til os på mail, så hjælper vi dig.";
 const SOLD_OUT =
   "Alle pladser er desværre taget. Skriv til os, så sætter vi dig på venteliste.";
 const SOMETHING_WRONG =

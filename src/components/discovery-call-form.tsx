@@ -111,8 +111,9 @@ export function DiscoveryCallForm() {
           Tak for <em>dine ord</em>
         </p>
         <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-earth/80">
-          Vi har modtaget dine svar og glæder os til at læse dem. Vi kontakter
-          dig snarest for at finde et tidspunkt til jeres afklaringssamtale.
+          Vi har modtaget din tilmeldingsblanket og glæder os til at læse den.
+          Sikr din plads med knappen herunder, hvis du ikke allerede har gjort
+          det.
         </p>
       </div>
     );
@@ -236,7 +237,7 @@ export function DiscoveryCallForm() {
         disabled={pending}
         className="inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm tracking-[0.18em] text-linen uppercase transition-colors duration-300 hover:bg-clay disabled:cursor-wait disabled:opacity-60"
       >
-        {pending ? "Sender…" : "Send og book samtale"}
+        {pending ? "Sender…" : "Send tilmeldingsblanket"}
         {!pending && <span aria-hidden="true">→</span>}
       </button>
     </form>
