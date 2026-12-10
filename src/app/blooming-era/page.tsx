@@ -258,10 +258,11 @@ const introTopics: IntroTopic[] = [
 ];
 
 function SignUpButton({ tone = "light" }: { tone?: Tone }) {
+  // Both tones use the bordeaux accent; "light" adds a soft ring for dark backgrounds.
   const styles =
     tone === "light"
-      ? "bg-linen text-ink hover:bg-sand"
-      : "bg-ink text-linen hover:bg-clay";
+      ? "bg-accent text-linen ring-1 ring-linen/30 hover:bg-accent-deep"
+      : "bg-accent text-linen hover:bg-accent-deep";
 
   return (
     <a

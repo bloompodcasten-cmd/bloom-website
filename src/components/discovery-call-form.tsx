@@ -235,7 +235,7 @@ export function DiscoveryCallForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm tracking-[0.18em] text-linen uppercase transition-colors duration-300 hover:bg-clay disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-sm tracking-[0.18em] text-linen uppercase transition-colors duration-300 hover:bg-accent-deep disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? "Sender…" : "Send tilmeldingsblanket"}
         {!pending && <span aria-hidden="true">→</span>}

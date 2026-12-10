@@ -11,6 +11,9 @@
   --color-stone: #b9a58a;
   --color-clay: #b4532a;
   --color-olive: #59613a;
+  /* Dark bordeaux (from the sweater in the hero photo) for buttons and the footer; linen text on it passes WCAG AA. */
+  --color-accent: #4a0f1c;
+  --color-accent-deep: #380a14;
   --color-earth: #2a221d;
   --color-ink: #1c1714;
 

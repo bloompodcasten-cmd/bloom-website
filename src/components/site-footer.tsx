@@ -5,7 +5,7 @@ export function SiteFooter() {
   return (
     <footer
       id="hold-kontakten"
-      className="scroll-mt-8 bg-ink px-5 py-20 text-linen sm:px-8 lg:px-12"
+      className="scroll-mt-8 bg-accent px-5 py-20 text-linen sm:px-8 lg:px-12"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-12 md:flex-row md:items-end md:justify-between">
         <div>
@@ -15,7 +15,7 @@ export function SiteFooter() {
           >
             BLOOM
           </Link>
-          <p className="mt-4 max-w-sm text-linen/70">
+          <p className="mt-4 max-w-sm text-linen/90">
             Snart kan du tilmelde dig vores nyhedsbrev og se kommende retreats
             her. Indtil da — følg med i podcasten.
           </p>
@@ -23,11 +23,11 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3 text-xs tracking-[0.24em] uppercase md:items-end">
           <a
             href={`mailto:${site.contactEmail}`}
-            className="text-linen/80 transition-colors hover:text-linen"
+            className="text-linen/90 transition-colors hover:text-linen"
           >
             Skriv til os
           </a>
-          <p className="text-linen/50">© BLOOM</p>
+          <p className="text-linen/75">© BLOOM</p>
         </div>
       </div>
     </footer>
