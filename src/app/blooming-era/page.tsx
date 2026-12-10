@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
-import { DiscoveryCallForm } from "@/components/discovery-call-form";
 import { LoopingVideo } from "@/components/looping-video";
-import { OpenOnHash } from "@/components/open-on-hash";
+import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import aboutCoffee from "@/assets/images/about-coffee.jpg";
@@ -285,7 +284,7 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
 
   return (
     <a
-      href="#tilmeldingsblanket"
+      href="#sikr-din-plads"
       className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
       Tilmeld dig nu
@@ -585,6 +584,9 @@ export default function BloomingEraPage() {
               </li>
             ))}
           </ul>
+          <div className="reveal mt-16 text-center md:mt-20">
+            <SignUpButton tone="dark" />
+          </div>
         </section>
 
         {/* Dates — the journey from seed to full bloom */}
@@ -660,6 +662,9 @@ export default function BloomingEraPage() {
               </li>
             ))}
           </ol>
+          <div className="reveal mt-16 text-center md:mt-20">
+            <SignUpButton tone="dark" />
+          </div>
         </section>
 
         {/* Retreat */}
@@ -723,11 +728,14 @@ export default function BloomingEraPage() {
               </li>
             ))}
           </ul>
+          <div className="reveal mt-16 text-center md:mt-20">
+            <SignUpButton tone="dark" />
+          </div>
         </section>
 
         {/* Who it is for & what you take home */}
         <section aria-label="Er Blooming Era noget for dig?" className="bg-sand/60">
-          <div className="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-20 md:py-32 lg:px-12">
+          <div className="mx-auto grid max-w-7xl gap-16 px-5 pt-24 pb-12 sm:px-8 md:grid-cols-2 md:gap-20 md:pt-32 md:pb-16 lg:px-12">
             <div className="reveal">
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Er det noget for dig?
@@ -777,6 +785,9 @@ export default function BloomingEraPage() {
               </ul>
               </details>
             </div>
+          </div>
+          <div className="reveal px-5 pb-24 text-center md:pb-32">
+            <SignUpButton tone="dark" />
           </div>
         </section>
 
@@ -874,54 +885,17 @@ export default function BloomingEraPage() {
                   </li>
                 ))}
               </ul>
-              <div>
-                <SignUpButton tone="dark" />
-              </div>
+            </div>
+
+            <div
+              id="sikr-din-plads"
+              className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
+            >
+              <SeatCheckout />
             </div>
           </div>
         </section>
 
-        {/* Sign-up form */}
-        <section
-          id="tilmeldingsblanket"
-          aria-labelledby="discovery-title"
-          className="scroll-mt-8 px-5 pb-24 sm:px-8 md:pb-36 lg:px-12"
-        >
-          <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-12">
-            <div className="reveal md:col-span-4">
-              <div className="md:sticky md:top-12">
-                <p className="text-xs tracking-[0.28em] text-clay uppercase">
-                  Tilmelding
-                </p>
-                <h2
-                  id="discovery-title"
-                  className="mt-5 font-serif text-[2.6rem] leading-[0.95] text-earth sm:text-6xl"
-                >
-                  <em>Tilmeldingsblanket</em>
-                </h2>
-                <p className="mt-6 max-w-sm leading-relaxed text-earth/75">
-                  Fortæl os lidt om dig, så vi kan tage godt imod dig i
-                  Blooming Era. Når blanketten er sendt, kommer du videre til
-                  betalingen.
-                </p>
-              </div>
-            </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <OpenOnHash targetId="tilmeldingsblanket" />
-              <details className="group border-y border-earth/15">
-                <summary className={summaryClass}>
-                  <span className="font-serif text-2xl text-earth sm:text-3xl">
-                    Udfyld tilmeldingsblanketten
-                  </span>
-                  <ToggleIcon />
-                </summary>
-                <div className="pt-4 pb-12">
-                  <DiscoveryCallForm />
-                </div>
-              </details>
-            </div>
-          </div>
-        </section>
       </main>
 
       <SiteFooter />

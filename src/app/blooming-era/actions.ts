@@ -1,13 +1,11 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   discoveryCallFields,
   type DiscoveryCallField,
   type DiscoveryCallState,
 } from "./discovery-call";
-import { SIGNUP_COOKIE, SIGNUP_COOKIE_MAX_AGE } from "./signup-cookie";
 
 const MAX_SHORT = 200;
 const MAX_LONG = 3000;
@@ -94,9 +92,7 @@ export async function requestDiscoveryCall(
     };
   }
 
-  const { data, error } = await supabase
-    .from("discovery_call_requests")
-    .insert({
+  const { error } = await supabase.from("discovery_call_requests").insert({
     programme: "blooming-era",
     name: values.name,
     email: values.email,
@@ -108,12 +104,10 @@ export async function requestDiscoveryCall(
     intention: values.intention,
     other_notes: values.otherNotes || null,
     consent_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single();
+  });
 
-  if (error || !data) {
-    console.error("Discovery call form: insert failed.", error?.message);
+  if (error) {
+    console.error("Discovery call form: insert failed.", error.message);
     return {
       status: "error",
       message:
@@ -121,15 +115,6 @@ export async function requestDiscoveryCall(
       values,
     };
   }
-
-  // Paying is only possible after the form is sent; checkout checks this cookie.
-  (await cookies()).set(SIGNUP_COOKIE, data.id, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SIGNUP_COOKIE_MAX_AGE,
-  });
 
   return { status: "success" };
 }
