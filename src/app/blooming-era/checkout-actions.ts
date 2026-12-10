@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
@@ -14,6 +14,7 @@ import {
   type PaymentPlan,
   type Pricing,
 } from "./programme";
+import { SIGNUP_COOKIE } from "./signup-cookie";
 
 /** Stripe requires a checkout to stay open for at least 30 minutes. */
 const CHECKOUT_MINUTES = 31;
@@ -22,6 +23,8 @@ const NOT_READY =
   "Betalingen er ikke åbnet endnu. Skriv til os på mail, så hjælper vi dig.";
 const SOLD_OUT =
   "Alle pladser er desværre taget. Skriv til os, så sætter vi dig på venteliste.";
+const FORM_FIRST =
+  "Udfyld tilmeldingsblanketten først – så kan du betale bagefter.";
 const SOMETHING_WRONG =
   "Noget gik galt, da vi skulle åbne betalingen. Prøv igen om lidt.";
 
@@ -38,6 +41,7 @@ function sessionParams(
   pricing: Pricing,
   origin: string,
   expiresAt: Date,
+  signup: { id: string; email: string },
 ): Stripe.Checkout.SessionCreateParams {
   const [firstInstalment, ...laterInstalments] = pricing.instalmentsOre;
   // The webhook reads the agreed amounts from here, so a later price change
@@ -50,16 +54,18 @@ function sessionParams(
       plan === "full" ? pricing.fullOre : pricing.instalmentTotalOre,
     ),
     instalments_ore: pricing.instalmentsOre.join(","),
+    signup_request_id: signup.id,
   };
 
   const shared = {
     mode: "payment",
     locale: "da",
     customer_creation: "always",
+    customer_email: signup.email,
     phone_number_collection: { enabled: true },
     expires_at: Math.floor(expiresAt.getTime() / 1000),
     success_url: `${origin}/blooming-era/tak`,
-    cancel_url: `${origin}/blooming-era#tilmelding`,
+    cancel_url: `${origin}/blooming-era/betal`,
     metadata,
   } satisfies Stripe.Checkout.SessionCreateParams;
 
@@ -125,6 +131,20 @@ export async function startCheckout(
     return { message: NOT_READY };
   }
 
+  // Only people who have sent the sign-up form may pay.
+  const signupId = (await cookies()).get(SIGNUP_COOKIE)?.value;
+  if (!signupId) {
+    return { message: FORM_FIRST };
+  }
+  const { data: signup } = await supabase
+    .from("discovery_call_requests")
+    .select("id, email")
+    .eq("id", signupId)
+    .maybeSingle();
+  if (!signup) {
+    return { message: FORM_FIRST };
+  }
+
   let checkoutUrl: string;
   try {
     const taken = await countTakenSeats(supabase, bloomingEra.id);
@@ -134,7 +154,13 @@ export async function startCheckout(
 
     const expiresAt = new Date(Date.now() + CHECKOUT_MINUTES * 60_000);
     const session = await stripe.checkout.sessions.create(
-      sessionParams(plan, getPricing(Date.now()), await siteOrigin(), expiresAt),
+      sessionParams(
+        plan,
+        getPricing(Date.now()),
+        await siteOrigin(),
+        expiresAt,
+        signup,
+      ),
     );
 
     const { error } = await supabase.from("programme_bookings").insert({

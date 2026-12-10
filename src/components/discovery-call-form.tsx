@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef } from "react";
 import { requestDiscoveryCall } from "@/app/blooming-era/actions";
 import {
@@ -91,6 +92,14 @@ export function DiscoveryCallForm() {
     initialDiscoveryCallState,
   );
   const statusRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  // Once the form is sent, the only step left is paying.
+  useEffect(() => {
+    if (state.status === "success") {
+      router.push("/blooming-era/betal");
+    }
+  }, [state.status, router]);
 
   // Move focus to the result so keyboard and screen reader users hear it.
   useEffect(() => {
@@ -112,8 +121,7 @@ export function DiscoveryCallForm() {
         </p>
         <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-earth/80">
           Vi har modtaget din tilmeldingsblanket og glæder os til at læse den.
-          Sikr din plads med knappen herunder, hvis du ikke allerede har gjort
-          det.
+          Du bliver nu sendt videre til betaling.
         </p>
       </div>
     );

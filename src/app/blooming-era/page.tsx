@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { DiscoveryCallForm } from "@/components/discovery-call-form";
 import { LoopingVideo } from "@/components/looping-video";
-import { SeatCheckout } from "@/components/seat-checkout";
+import { OpenOnHash } from "@/components/open-on-hash";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import aboutCoffee from "@/assets/images/about-coffee.jpg";
@@ -130,7 +130,7 @@ const retreat = {
     "Deltagere danser frit på en træterrasse omgivet af gyldne efterårstræer.",
   tagline: "Skab et liv i kontakt med din intuition",
   description:
-    "Forløbet kulminerer i Sverige på Möllan til en vidunderlig weekend med smæk på velvære, næring, nydelse og kreativitet. Med bare fusser suger vi vibrationer til os, giver kroppen lov til at føre os, hopper i søen og får varmen i saunaen. Vi bevæger os sammen hver morgen i den smukke shala, bliver forkælet med det lækreste hjemmedyrkede mad og går på opdagelse i den rå svenske natur, som vækker alle vores sanser. Vi dyrker det kreative, vækker vores indre legebarn og løfter hinanden.",
+    "Forløbet kulminerer i Sverige på Möllan til en vidunderlig weekend med smæk på velvære, næring, nydelse og kreativitet. Med bare fusser suger vi vibrationer til os, giver kroppen lov til at føre os, hopper i søen og får varmen i saunaen. Vi bevæger os sammen hver morgen i den smukke shala, bliver forkælet med det lækreste hjemmedyrkede mad og går på opdagelse i den rå svenske natur, som vækker alle vores sanser. Vi dyrker det kreative, vækker vores indre legebarn og løfter hinanden. Det bliver dybt og let på samme tid – med så meget tid og plads til forandring og forankring.",
 };
 
 // Programme for a typical Sunday.
@@ -245,7 +245,7 @@ const introTopics: IntroTopic[] = [
     ],
   },
   {
-    title: "Sådan foregår det",
+    title: "Det skal du glæde dig til",
     points: [
       "Fire måneder fra februar til juni 2027",
       "Fem søndagsmoduler på husbåden i Sluseholmen, København",
@@ -257,6 +257,25 @@ const introTopics: IntroTopic[] = [
   },
 ];
 
+/** Shared look for the summary row of a fold-out (<details>) section. */
+const summaryClass =
+  "flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden";
+
+/** Plus that turns into a cross while its <details> is open. */
+function ToggleIcon({ className = "" }: { className?: string }) {
+  // Only the glyph rotates, so the circle never grows past the page edge.
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-9 shrink-0 place-items-center rounded-full border border-earth/25 text-xl text-earth ${className}`}
+    >
+      <span className="transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
+        +
+      </span>
+    </span>
+  );
+}
+
 function SignUpButton({ tone = "light" }: { tone?: Tone }) {
   // Both tones use the bordeaux accent; "light" adds a soft ring for dark backgrounds.
   const styles =
@@ -266,7 +285,7 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
 
   return (
     <a
-      href="#sikr-din-plads"
+      href="#tilmeldingsblanket"
       className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
       Tilmeld dig nu
@@ -377,12 +396,7 @@ export default function BloomingEraPage() {
                     <span className="font-serif text-2xl text-earth sm:text-3xl">
                       {topic.title}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-center rounded-full border border-earth/25 text-xl text-earth transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                    >
-                      +
-                    </span>
+                    <ToggleIcon />
                   </summary>
                   <div className="space-y-4 pb-7 text-lg leading-relaxed text-earth/80">
                     {topic.paragraphs?.map((paragraph) => (
@@ -441,16 +455,17 @@ export default function BloomingEraPage() {
                 Living <em>Yolates</em>
               </h2>
               <p className="mt-8 max-w-md text-lg leading-relaxed text-earth/80">
-                Kernen i forløbet er Living Yolates — vores praksis, hvor yoga og
-                pilates mødes med åndedræt, nærvær og refleksion. Det er
-                bevægelse, der styrker kroppen og åbner for det, der bor indeni.
+                Kernen i forløbet er Living Yolates — vores morgenpraksis, hvor
+                yoga, pilates og dans smelter sammen med åndedræt, nærvær og
+                refleksion.
               </p>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-earth/80">
                 Som deltager får du også adgang til{" "}
                 <strong className="font-medium text-earth">
                   Living Yolates Circle
-                </strong>
-                .
+                </strong>{" "}
+                – et online community med en overflod af inspirerende
+                materiale til din hjemmepraksis.
               </p>
             </div>
           </div>
@@ -476,7 +491,8 @@ export default function BloomingEraPage() {
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-earth/80">
               Dagen starter kl. 10 på husbåden. Vi bevæger os sammen,
               grounder, giver slip og tuner ind på dagens tema. Midt på dagen
-              spiser vi en nærende frokost på vandet.
+              spiser vi en nærende frokost på vandet. Resten af dagen
+              fordyber vi os i modulets tema.
             </p>
           </div>
 
@@ -499,7 +515,7 @@ export default function BloomingEraPage() {
             })}
           </ul>
 
-          <div className="mx-auto mt-24 grid max-w-6xl gap-12 md:mt-36 md:grid-cols-12">
+          <div className="mx-auto mt-24 grid max-w-6xl gap-10 md:mt-36 md:grid-cols-12 md:gap-12">
             <div className="reveal md:col-span-4">
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Dagens forløb
@@ -507,9 +523,19 @@ export default function BloomingEraPage() {
               <p className="mt-5 font-serif text-4xl leading-tight text-earth">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
+              <p className="mt-4 font-serif text-xl leading-snug text-earth/70 italic">
+                … som vil føles som et heldagsretreat fyldt med visdom.
+              </p>
             </div>
 
-            <ol className="reveal md:col-span-7 md:col-start-6">
+            <details className="group reveal border-y border-earth/15 md:col-span-7 md:col-start-6 md:self-start">
+              <summary className={summaryClass}>
+                <span className="font-serif text-2xl text-earth sm:text-3xl">
+                  Se dagens program
+                </span>
+                <ToggleIcon />
+              </summary>
+            <ol className="pb-8">
               {sampleDay.map((slot, index) => (
                 <li
                   key={`${slot.time}-${index}`}
@@ -544,6 +570,7 @@ export default function BloomingEraPage() {
                 </li>
               ))}
             </ol>
+            </details>
           </div>
 
           <ul className="reveal mx-auto mt-24 grid max-w-7xl grid-cols-2 gap-3 md:mt-36 md:grid-cols-4 md:gap-5">
@@ -577,9 +604,8 @@ export default function BloomingEraPage() {
               Fem moduler. <em>Én ny æra.</em>
             </h2>
             <p className="mx-auto mt-6 max-w-lg leading-relaxed text-earth/75">
-              Hver søndag er et retreat i sig selv, fra kl. 10 til 17 på
-              husbåden. Fra den 28. februar folder du dig lidt mere ud for hver
-              gang — fra frø til fuld blomst.
+              Fra den 28. februar folder du dig lidt mere ud for hver gang —
+              fra frø til fuld blomst.
             </p>
           </div>
 
@@ -618,12 +644,7 @@ export default function BloomingEraPage() {
                         </h3>
                       </div>
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-earth/25 text-xl text-earth transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                    >
-                      +
-                    </span>
+                    <ToggleIcon className="mt-1" />
                   </summary>
                   <div className="pb-10 md:ml-[16.5rem]">
                     <p className="font-serif text-xl text-earth/70 italic">
@@ -711,10 +732,14 @@ export default function BloomingEraPage() {
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Er det noget for dig?
               </p>
-              <h2 className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
-                Hvem er Blooming Era <em>til?</em>
-              </h2>
-              <ul className="mt-10 space-y-6">
+              <details className="group mt-5 border-b border-earth/15">
+                <summary className={`${summaryClass} items-end`}>
+                  <h2 className="font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                    Hvem er Blooming Era <em>til?</em>
+                  </h2>
+                  <ToggleIcon />
+                </summary>
+              <ul className="mt-4 space-y-6 pb-8">
                 {forWhom.map((item) => (
                   <li
                     key={item}
@@ -724,16 +749,21 @@ export default function BloomingEraPage() {
                   </li>
                 ))}
               </ul>
+              </details>
             </div>
 
             <div className="reveal">
               <p className="text-xs tracking-[0.28em] text-clay uppercase">
                 Efter forløbet
               </p>
-              <h2 className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
-                Hvad tager du med <em>hjem?</em>
-              </h2>
-              <ul className="mt-10 space-y-6">
+              <details className="group mt-5 border-b border-earth/15">
+                <summary className={`${summaryClass} items-end`}>
+                  <h2 className="font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                    Hvad tager du med <em>hjem?</em>
+                  </h2>
+                  <ToggleIcon />
+                </summary>
+              <ul className="mt-4 space-y-6 pb-8">
                 {takeHome.map((item) => (
                   <li key={item} className="flex gap-5 border-t border-earth/15 pt-6">
                     <span aria-hidden="true" className="text-clay">
@@ -745,6 +775,7 @@ export default function BloomingEraPage() {
                   </li>
                 ))}
               </ul>
+              </details>
             </div>
           </div>
         </section>
@@ -847,13 +878,6 @@ export default function BloomingEraPage() {
                 <SignUpButton tone="dark" />
               </div>
             </div>
-
-            <div
-              id="sikr-din-plads"
-              className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
-            >
-              <SeatCheckout />
-            </div>
           </div>
         </section>
 
@@ -877,15 +901,24 @@ export default function BloomingEraPage() {
                 </h2>
                 <p className="mt-6 max-w-sm leading-relaxed text-earth/75">
                   Fortæl os lidt om dig, så vi kan tage godt imod dig i
-                  Blooming Era.
+                  Blooming Era. Når blanketten er sendt, kommer du videre til
+                  betalingen.
                 </p>
               </div>
             </div>
             <div className="md:col-span-7 md:col-start-6">
-              <DiscoveryCallForm />
-              <div className="mt-14 border-t border-earth/15 pt-10">
-                <SignUpButton tone="dark" />
-              </div>
+              <OpenOnHash targetId="tilmeldingsblanket" />
+              <details className="group border-y border-earth/15">
+                <summary className={summaryClass}>
+                  <span className="font-serif text-2xl text-earth sm:text-3xl">
+                    Udfyld tilmeldingsblanketten
+                  </span>
+                  <ToggleIcon />
+                </summary>
+                <div className="pt-4 pb-12">
+                  <DiscoveryCallForm />
+                </div>
+              </details>
             </div>
           </div>
         </section>
