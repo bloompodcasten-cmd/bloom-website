@@ -5,12 +5,14 @@ import { LoopingVideo } from "@/components/looping-video";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import aboutLakeHug from "@/assets/images/about-lake-hug.jpg";
+import aboutCoffee from "@/assets/images/about-coffee.jpg";
 import fruitTable from "@/assets/images/fruit-table.jpg";
 import houseboatRoom from "@/assets/images/houseboat-room.jpg";
 import lineAndPaula from "@/assets/images/line-and-paula-wide.jpg";
+import retreatCosmosHand from "@/assets/images/retreat-cosmos-hand.jpg";
 import retreatDahlia from "@/assets/images/retreat-dahlia.jpg";
 import retreatForestMeditation from "@/assets/images/retreat-forest-meditation.jpg";
+import retreatHandOnMoss from "@/assets/images/retreat-hand-on-moss.jpg";
 import soupTable from "@/assets/images/soup-table.jpg";
 import yogaForestDeck from "@/assets/images/yoga-forest-deck.jpg";
 import { bloomingEra, discountedPriceOre, formatKr } from "./programme";
@@ -131,7 +133,7 @@ const retreat = {
     "Forløbet kulminerer i Sverige på Möllan til en vidunderlig weekend med smæk på velvære, næring, nydelse og kreativitet. Med bare fusser suger vi vibrationer til os, giver kroppen lov til at føre os, hopper i søen og får varmen i saunaen. Vi bevæger os sammen hver morgen i den smukke shala, bliver forkælet med det lækreste hjemmedyrkede mad og går på opdagelse i den rå svenske natur, som vækker alle vores sanser. Vi dyrker det kreative, vækker vores indre legebarn og løfter hinanden.",
 };
 
-// Programme for the first Sunday.
+// Programme for a typical Sunday.
 const sampleDay = [
   { time: "10.00", activity: "Cirkel", detail: "Meditation, navn og følelse" },
   { time: "11.00", activity: "Bevægelse", detail: "Living Yolates" },
@@ -140,7 +142,7 @@ const sampleDay = [
   { time: "14.00", activity: "Stræk og stilhed", detail: "Stræk og massage" },
   { time: "14.15", activity: "Sharing circle", detail: "Vi deler det, der rører sig" },
   { time: "16.00", activity: "Pause", detail: "Snack, te og tis" },
-  { time: "16.15", activity: "Sharing circle", detail: "Vi samler dagen og lander" },
+  { time: "16.15", activity: "Vi samler dagen", detail: "Øvelser og hjemmepraksis" },
   { time: "17.00", activity: "Tak for i dag", detail: "" },
 ];
 
@@ -166,11 +168,13 @@ type Moment =
   | { kind: "video"; name: string; alt: string };
 
 // A Blooming Sunday on the houseboat, split around the day's programme.
+// A wide photo of the circle, then image and clip pairs that swap sides on each row.
 const sundayMomentsBefore: Moment[] = [
   { kind: "image", src: houseboatRoom, alt: "Husbådens sal med puder lagt i en cirkel på gulvet, grønne grene og tændte lys." },
-  { kind: "image", src: fruitTable, alt: "Snacks på et træbord i solen: mandler, valnødder, druer og æbler." },
-  { kind: "video", name: "houseboat-hall", alt: "Lyset falder ind i husbådens sal, hvor måtter og puder ligger klar ud mod vandet." },
+  { kind: "video", name: "houseboat-circle-meditation", alt: "Deltagere sidder i stille meditation i cirklen ved husbådens vinduer ud mod vandet." },
   { kind: "image", src: soupTable, alt: "Frokost på husbåden: gul suppe, brød, bløde æg og stearinlys mellem efterårsblade." },
+  { kind: "image", src: fruitTable, alt: "Snacks på et træbord i solen: mandler, valnødder, druer og æbler." },
+  { kind: "video", name: "houseboat-rest", alt: "En stille pause på husbåden: røg fra brændeovnen og efterårsblade på bordet, mens deltagere hviler på gulvet." },
 ];
 
 const sundayMomentsAfter: Moment[] = [
@@ -187,6 +191,8 @@ const retreatMoments: Moment[] = [
   { kind: "image", src: retreatDahlia, alt: "En smilende deltager ligger på et fåreskind og holder en dahlia og en buket blomster frem.", position: "60% 50%" },
   { kind: "video", name: "retreat-forest-rest", alt: "En kvinde ligger på ryggen med armene ud på klippen i skoven." },
   { kind: "video", name: "retreat-lunch", alt: "Frokost i solen: en tallerken med grøntsager og et glas vand på træterrassen." },
+  { kind: "image", src: retreatHandOnMoss, alt: "En hånd hviler på blødt, solbeskinnet mos mellem stenene." },
+  { kind: "image", src: retreatCosmosHand, alt: "En hånd i en vinrød strik holder en lyserød cosmosblomst frem." },
 ];
 
 function Moment({ moment, sizes }: { moment: Moment; sizes: string }) {
@@ -444,12 +450,23 @@ export default function BloomingEraPage() {
             </p>
           </div>
 
-          <ul className="reveal mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-3 md:mt-20 md:gap-5">
-            {sundayMomentsBefore.map((moment) => (
-              <li key={moment.alt} className="relative aspect-[4/5] overflow-hidden">
-                <Moment moment={moment} sizes="(max-width: 768px) 50vw, 24rem" />
-              </li>
-            ))}
+          <ul className="reveal mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-3 md:mt-20 md:gap-5">
+            {sundayMomentsBefore.map((moment, index) => {
+              const isWide = index === 0;
+              return (
+                <li
+                  key={moment.alt}
+                  className={`relative overflow-hidden ${
+                    isWide ? "col-span-2 aspect-[4/3]" : "aspect-[4/5]"
+                  }`}
+                >
+                  <Moment
+                    moment={moment}
+                    sizes={isWide ? "(max-width: 768px) 100vw, 56rem" : "(max-width: 768px) 50vw, 28rem"}
+                  />
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mx-auto mt-24 grid max-w-6xl gap-12 md:mt-36 md:grid-cols-12">
@@ -458,7 +475,7 @@ export default function BloomingEraPage() {
                 Dagens forløb
               </p>
               <p className="mt-5 font-serif text-4xl leading-tight text-earth">
-                Sådan ser den første søndag <em>ud</em>
+                Sådan ser en typisk søndag <em>ud</em>
               </p>
             </div>
 
@@ -710,14 +727,14 @@ export default function BloomingEraPage() {
             rum, hvor du kan finde tilbage til dig selv og begynde at leve det
             liv, du drømmer om.
           </p>
-          <div className="relative mx-auto mt-14 aspect-[4/5] w-full max-w-md overflow-hidden">
+          <div className="relative mx-auto mt-14 aspect-[4/3] w-full max-w-2xl overflow-hidden">
             <Image
-              src={aboutLakeHug}
-              alt="Line K og Paula krammer hinanden ved en skovsø under en birk."
+              src={aboutCoffee}
+              alt="Line K og Paula sidder sammen på en trappe og griner med en kop kaffe."
               placeholder="blur"
               fill
-              sizes="(max-width: 768px) 100vw, 28rem"
-              className="object-cover object-[50%_55%]"
+              sizes="(max-width: 768px) 100vw, 42rem"
+              className="object-cover"
             />
           </div>
         </section>
