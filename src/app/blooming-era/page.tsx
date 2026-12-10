@@ -583,48 +583,60 @@ export default function BloomingEraPage() {
           </div>
 
           {/* Module details */}
-          <ol className="mx-auto mt-16 max-w-5xl md:mt-24">
+          <ol className="mx-auto mt-16 max-w-5xl border-b border-earth/15 md:mt-24">
             {modules.map((module) => (
               <li
                 key={module.number}
                 id={`modul-${module.number}`}
-                className="reveal grid scroll-mt-12 gap-x-10 gap-y-4 border-t border-earth/15 py-10 md:grid-cols-[14rem_1fr] md:py-14"
+                className="reveal scroll-mt-12 border-t border-earth/15"
               >
-                <div className="flex flex-col gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="font-serif text-5xl leading-none text-stone sm:text-6xl"
-                  >
-                    {module.number}
-                  </span>
-                  <time
-                    dateTime={module.isoDate}
-                    className="text-xs tracking-[0.22em] text-clay uppercase"
-                  >
-                    {module.date}
-                  </time>
-                </div>
-
-                <div>
-                  <p className="text-xs tracking-[0.28em] text-olive uppercase">
-                    {module.keyword}
-                  </p>
-                  <h3 className="mt-2 font-serif text-4xl leading-none text-earth sm:text-5xl">
-                    <span className="sr-only">Modul {module.number}: </span>
-                    {module.titleStart} <em>{module.titleAccent}</em>
-                  </h3>
-                  <p className="mt-3 font-serif text-xl text-earth/70 italic">
-                    {module.tagline}
-                  </p>
-                  <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-earth/75">
-                    {module.description.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-8 md:py-10 [&::-webkit-details-marker]:hidden">
+                    <div className="grid gap-x-10 gap-y-4 md:grid-cols-[14rem_1fr]">
+                      <div className="flex flex-col gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="font-serif text-5xl leading-none text-stone sm:text-6xl"
+                        >
+                          {module.number}
+                        </span>
+                        <time
+                          dateTime={module.isoDate}
+                          className="text-xs tracking-[0.22em] text-clay uppercase"
+                        >
+                          {module.date}
+                        </time>
+                      </div>
+                      <div>
+                        <p className="text-xs tracking-[0.28em] text-olive uppercase">
+                          {module.keyword}
+                        </p>
+                        <h3 className="mt-2 font-serif text-4xl leading-none text-earth sm:text-5xl">
+                          <span className="sr-only">Modul {module.number}: </span>
+                          {module.titleStart} <em>{module.titleAccent}</em>
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-earth/25 text-xl text-earth transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-10 md:ml-[16.5rem]">
+                    <p className="font-serif text-xl text-earth/70 italic">
+                      {module.tagline}
+                    </p>
+                    <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-earth/75">
+                      {module.description.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </details>
               </li>
             ))}
-
           </ol>
         </section>
 
