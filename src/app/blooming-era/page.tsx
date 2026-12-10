@@ -223,7 +223,9 @@ type Tone = "light" | "dark";
 
 /** Primary call to action: go straight to payment. */
 // The intro text, split into three short, foldable topics.
-const introTopics = [
+type IntroTopic = { title: string; paragraphs?: string[]; points?: string[] };
+
+const introTopics: IntroTopic[] = [
   {
     title: "Hvad er Blooming Era?",
     paragraphs: [
@@ -233,16 +235,24 @@ const introTopics = [
   },
   {
     title: "Det skal vi lave sammen",
-    paragraphs: [
-      "Gennem intuitiv bevægelse finder du ind i kroppen og det, du mærker. Gennem dans og leg får du lov til at give slip, bevæge dig frit og lade energien flyde. Med pilates mærker du din egen styrke og passion, og gennem yoga og bevidsthed i dit åndedræt skaber du en dybere forbindelse til dig selv.",
-      "Vi arbejder også med mindset, mentale øvelser og transformerende praksisser, der inviterer dig til at undersøge de overbevisninger, du måske er vokset ind i, men som ikke længere behøver at definere dig. Du får mulighed for at opdage dine indre styrker, se nye muligheder og skabe plads til at handle på det, der kalder på dig.",
+    points: [
+      "Intuitiv bevægelse, der får dig ind i kroppen",
+      "Dans og leg, hvor du giver slip og lader energien flyde",
+      "Pilates, der styrker din krop og din passion",
+      "Yoga og åndedræt, der skaber dybere forbindelse til dig selv",
+      "Mindset og mentale øvelser, der udfordrer gamle overbevisninger",
+      "Transformerende praksisser, der hjælper dig med at finde dine indre styrker og handle på det, der kalder",
     ],
   },
   {
     title: "Sådan foregår det",
-    paragraphs: [
-      "Forløbet strækker sig over fire måneder med fem moduler på husbåden i Sluseholmen, København, og et integrerende retreat på Möllan i juni. Mellem modulerne får du adgang til Living Yolates Circle, hvor du tager bevægelsen og rummet med dig hjem. For det her er ikke bare et kursus, du gennemfører og lægger fra dig. Det er noget, der flytter ind i dig og bliver en levet del af dig.",
-      "Blooming Era begynder i slutningen af februar, netop som foråret langsomt begynder at spire op af jorden. En tid for åbning, fornyelse og nye begyndelser. Og måske er det også tid til at give noget nyt plads i dig.",
+    points: [
+      "Fire måneder fra februar til juni 2027",
+      "Fem søndagsmoduler på husbåden i Sluseholmen, København",
+      "Et integrerende retreat på Möllan den 18.–20. juni 2027",
+      "Adgang til Living Yolates Circle mellem modulerne",
+      "En lille, tryg gruppe",
+      "Vi begynder søndag den 28. februar – netop som foråret spirer",
     ],
   },
 ];
@@ -374,9 +384,19 @@ export default function BloomingEraPage() {
                     </span>
                   </summary>
                   <div className="space-y-4 pb-7 text-lg leading-relaxed text-earth/80">
-                    {topic.paragraphs.map((paragraph) => (
+                    {topic.paragraphs?.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
+                    {topic.points && (
+                      <ul className="space-y-3">
+                        {topic.points.map((point) => (
+                          <li key={point} className="flex gap-3">
+                            <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-clay" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </details>
               ))}
