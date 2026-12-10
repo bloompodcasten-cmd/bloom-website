@@ -190,11 +190,21 @@ export default function Home() {
                   en lyst til at skabe noget sammen.
                 </p>
                 <p>
-                  Line er mor til to, læser Idræt og Sundhed og arbejder med
-                  bevægelse og kropslighed med en særlig interesse for
-                  forbindelsen mellem krop, sind og trivsel. Paula arbejder med
-                  personlig udvikling og bevægelse og er optaget af, hvordan vi
-                  kan leve mere autentisk og i tættere kontakt med os selv.
+                  <span className="font-serif text-2xl text-earth">Line</span>{" "}
+                  er en ildsjæl. Hun er mama til to sammen med sin drømmetyr,
+                  uddannet ernæringsterapeut og Living Yolates-instruktør – og
+                  om ganske kort tid færdig med sin bachelor i Idræt og Sundhed.
+                  Hun brænder for forbindelsen mellem krop, sind og trivsel og
+                  for, hvordan bevægelse og nærende mad kan blive en vej hjem
+                  til os selv.
+                </p>
+                <p>
+                  <span className="font-serif text-2xl text-earth">Paula</span>{" "}
+                  er en slow soul og den veninde, alle drømmer om at have. Hun
+                  er uddannet coach hos Jay Shetty og Living Yolates-instruktør
+                  og arbejder med personlig udvikling og bevægelse. Hun er
+                  optaget af, hvordan vi kan sætte tempoet ned, leve mere
+                  autentisk og komme i tættere kontakt med os selv.
                 </p>
                 <p>
                   Vi startede BLOOM, fordi vi savnede samtaler, der turde blive
