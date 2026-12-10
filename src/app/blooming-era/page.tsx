@@ -709,6 +709,7 @@ export default function BloomingEraPage() {
 
         {/* Hosts */}
         <section
+          id="guider"
           aria-labelledby="hosts-title"
           className="reveal mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 md:py-32"
         >
@@ -736,6 +737,24 @@ export default function BloomingEraPage() {
               sizes="(max-width: 768px) 100vw, 42rem"
               className="object-cover"
             />
+          </div>
+          <div className="mx-auto mt-12 grid max-w-3xl gap-10 text-left text-lg leading-relaxed text-earth/80 md:mt-16 md:grid-cols-2 md:gap-12">
+            <p>
+              <span className="font-serif text-2xl text-earth">Line</span> er
+              en ildsjæl. Hun er mama til to sammen med sin drømmetyr, uddannet
+              ernæringsterapeut og Living Yolates-instruktør – og om ganske kort
+              tid færdig med sin bachelor i Idræt og Sundhed. Hun brænder for
+              forbindelsen mellem krop, sind og trivsel og for, hvordan
+              bevægelse og nærende mad kan blive en vej hjem til os selv.
+            </p>
+            <p>
+              <span className="font-serif text-2xl text-earth">Paula</span> er
+              en slow soul og den veninde, alle drømmer om at have. Hun er
+              uddannet coach hos Jay Shetty og Living Yolates-instruktør og
+              arbejder med personlig udvikling og bevægelse. Hun er optaget af,
+              hvordan vi kan sætte tempoet ned, leve mere autentisk og komme i
+              tættere kontakt med os selv.
+            </p>
           </div>
         </section>
 

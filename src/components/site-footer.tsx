@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { homeHref, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12 md:flex-row md:items-end md:justify-between">
         <div>
           <Link
-            href="/"
+            href={homeHref}
             className="font-serif text-6xl tracking-[0.18em] italic sm:text-7xl"
           >
             BLOOM
