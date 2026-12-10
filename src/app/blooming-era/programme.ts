@@ -4,7 +4,7 @@ export const bloomingEra = {
   /** Stable id used in Stripe metadata and the bookings table. */
   id: "blooming-era-2027",
   name: "Blooming Era 2027",
-  description: "5 søndage på husbåden og afsluttende retreat 18.–20. juni 2027",
+  description: "4 måneders forløb med 5 moduler på husbåden og integrerende retreat 18.–20. juni 2027",
   seats: 12,
   currency: "dkk",
   /** Normal price, paid in instalments after the early-bird deadline. */

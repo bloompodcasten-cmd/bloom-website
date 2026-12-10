@@ -87,7 +87,7 @@ export default function Home() {
           id="blooming-era"
           eyebrow="Forløbet · Foråret 2027"
           title="Blooming Era"
-          description="Et transformerende forløb, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Fem søndage, et afsluttende retreat og kun 12 pladser."
+          description="Et transformerende forløb, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Et fire måneders forløb med et integrerende retreat og kun 12 pladser."
           cta={{ href: "/blooming-era", label: "Se forløbet" }}
           image={{
             src: tomatoHand,

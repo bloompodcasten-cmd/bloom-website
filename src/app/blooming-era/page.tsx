@@ -18,7 +18,7 @@ import { bloomingEra, discountedPriceOre, formatKr } from "./programme";
 export const metadata: Metadata = {
   title: "Blooming Era",
   description:
-    "Blooming Era er et transformerende forløb med Line K og Paula. Fem søndage på husbåden og et afsluttende retreat, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Kun 12 pladser.",
+    "Blooming Era er et fire måneders transformerende forløb med Line K og Paula: fem moduler på husbåden i Sluseholmen og et integrerende retreat, hvor du gennem Living Yolates finder dig selv og skaber dit drømmeliv. Kun 12 pladser.",
 };
 
 const programme = {
@@ -116,8 +116,8 @@ const modules: Module[] = [
 ];
 
 const included = [
-  "5 søndage på husbåden, kl. 10–17",
-  "Afsluttende retreat 18.–20. juni",
+  "5 moduler på husbåden i Sluseholmen, kl. 10–17",
+  "Integrerende retreat på Möllan 18.–20. juni",
   "Nærende frokostskål og lækre drikke hver søndag",
   "Din journal, der følger dig gennem fire måneder",
   "Adgang til Living Yolates Circle",
@@ -261,19 +261,19 @@ export default function BloomingEraPage() {
               Blooming <em>Era</em>
             </h1>
             <p className="mt-8 max-w-lg animate-unfold text-lg leading-relaxed opacity-90 [animation-delay:350ms]">
-              Paula og Line Kristine manglede selv det her forløb – så nu har vi
-              samlet alt, hvad vi har, til dig. Vi bevæger energien gennem Living
-              Yolates og dybt relationelt arbejde, mærker gnisten i maven og
-              lader den vokse derfra. Vi er så klar!
+              Du ved det godt inderst inde. Der bor mere i dig – mere lyst, mere
+              drive, mere liv. Blooming Era er rummet, hvor du rydder op, kommer
+              hjem i dig selv og vækker alt det, der har ventet. Ikke bare for at
+              mærke det, men for at leve det.
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
               <CallsToAction />
               <dl className="flex gap-8 text-sm">
                 <div>
-                  <dt className="sr-only">Søndage</dt>
+                  <dt className="sr-only">Måneder</dt>
                   <dd>
-                    <span className="font-serif text-3xl">5</span> søndage
+                    <span className="font-serif text-3xl">4</span> måneder
                   </dd>
                 </div>
                 <div>
@@ -313,18 +313,50 @@ export default function BloomingEraPage() {
             </h2>
             <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-earth/80">
               <p>
-                Blooming Era er for dig, der mærker, at noget nyt vil frem. Over
-                fem søndage på husbåden og et afsluttende retreat i juni giver
-                du dig selv rum til at lande i kroppen, lytte indad og tage de
-                næste skridt mod det liv, du drømmer om.
+                Nogle gange mærker vi det. En lyst. En impuls. Et indre kald. En
+                fornemmelse af, at noget trækker i os, og at der er noget, vi
+                gerne vil mere af.
               </p>
               <p>
-                Undervejs følger du dine refleksioner i din journal, som bliver
-                din trofaste ven gennem de fire måneder.
+                Blooming Era er en invitation til at stoppe op. Komme til stede
+                på din inderside og skabe forbindelse til dig selv, din
+                intuition og din egen visdom. Et rum, hvor du får mulighed for
+                at mærke, hvad der rører sig i dig, og give plads til det, der
+                gerne vil vokse.
               </p>
               <p>
-                Vi er kun 12 i gruppen. Det giver tid til dig, tryghed til at
-                åbne op og et fællesskab, der bærer dig gennem hele forløbet.
+                Gennem intuitiv bevægelse finder du ind i kroppen og det, du
+                mærker. Gennem dans og leg får du lov til at give slip, bevæge
+                dig frit og lade energien flyde. Med pilates mærker du din egen
+                styrke og passion, og gennem yoga og bevidsthed i dit åndedræt
+                skaber du en dybere forbindelse til dig selv.
+              </p>
+              <p>
+                Vi arbejder også med mindset, mentale øvelser og transformerende
+                praksisser, der inviterer dig til at undersøge de
+                overbevisninger, du måske er vokset ind i, men som ikke længere
+                behøver at definere dig. Du får mulighed for at opdage dine
+                indre styrker, se nye muligheder og skabe plads til at handle på
+                det, der kalder på dig.
+              </p>
+              <p>
+                Forløbet strækker sig over fire måneder med fem moduler på
+                husbåden i Sluseholmen, København, og et integrerende retreat på
+                Möllan i juni. Mellem modulerne får du adgang til Living Yolates
+                Circle, hvor du tager bevægelsen og rummet med dig hjem. For det
+                her er ikke bare et kursus, du gennemfører og lægger fra dig. Det
+                er noget, der flytter ind i dig og bliver en levet del af dig.
+              </p>
+              <p>
+                Vi er kun 12, og sammen skaber vi et støttefelt omkring
+                hinanden, hvor der er plads til at være nysgerrig, dele, mærke,
+                udforske og vokse sammen.
+              </p>
+              <p>
+                Blooming Era begynder i slutningen af februar, netop som foråret
+                langsomt begynder at spire op af jorden. En tid for åbning,
+                fornyelse og nye begyndelser. Og måske er det også tid til at
+                give noget nyt plads i dig.
               </p>
             </div>
           </div>
@@ -500,7 +532,7 @@ export default function BloomingEraPage() {
               id="dates-title"
               className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-7xl"
             >
-              Fem søndage. <em>Én ny æra.</em>
+              Fem moduler. <em>Én ny æra.</em>
             </h2>
             <p className="mx-auto mt-6 max-w-lg leading-relaxed text-earth/75">
               Hver søndag er et retreat i sig selv, fra kl. 10 til 17 på
@@ -600,7 +632,7 @@ export default function BloomingEraPage() {
                 </span>
                 <div>
                   <p className="text-xs tracking-[0.28em] uppercase opacity-70">
-                    Afsluttende retreat · {retreat.dates} · Inkluderet i prisen
+                    Integrerende retreat · {retreat.dates} · Inkluderet i prisen
                   </p>
                   <h3 className="mt-3 font-serif text-4xl leading-none sm:text-5xl">
                     {retreat.titleStart} <em>{retreat.titleAccent}</em>
@@ -732,7 +764,7 @@ export default function BloomingEraPage() {
                 {programme.price}
               </p>
               <p className="mt-2 text-sm text-earth/70">
-                Inkl. alle moduler og afsluttende retreat
+                Inkl. alle moduler og integrerende retreat
               </p>
               <p className="mt-6 inline-block border-l-2 border-clay pl-4 text-earth/85">
                 Betal på én gang og spar{" "}
