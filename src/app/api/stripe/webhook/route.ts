@@ -107,7 +107,7 @@ async function fulfilCheckout(
   });
 }
 
-/** Charges the remaining instalments monthly on the card saved at checkout. */
+/** Charges the remaining instalments on their fixed dates, using the card saved at checkout. */
 async function scheduleLaterInstalments(
   stripe: Stripe,
   session: Stripe.Checkout.Session,
@@ -145,13 +145,18 @@ async function scheduleLaterInstalments(
     booking_id: bookingId,
     total_ore: String(totalOre),
   };
-  const startDate = new Date();
-  startDate.setMonth(startDate.getMonth() + 1);
+  // Later rates start on the first fixed due date and then follow monthly.
+  // Never schedule in the past, e.g. if this webhook is retried late.
+  const firstDueAt = Number(session.metadata?.first_due_at);
+  if (!(firstDueAt > 0)) {
+    throw new Error(`Checkout ${session.id} has no first due date.`);
+  }
+  const startDate = Math.max(firstDueAt, Math.floor(Date.now() / 1000) + 60);
 
   const schedule = await stripe.subscriptionSchedules.create(
     {
       customer: customerId,
-      start_date: Math.floor(startDate.getTime() / 1000),
+      start_date: startDate,
       end_behavior: "cancel",
       metadata,
       default_settings: {

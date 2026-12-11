@@ -11,7 +11,16 @@ export const bloomingEra = {
   priceOre: 1_999_500,
   /** One discount at a time: early bird OR paying up front. */
   discountOre: 200_000,
-  instalmentCount: 3,
+  /**
+   * Instalment plan: the first rate is paid at checkout (it secures the seat),
+   * the rest on these fixed dates while the programme runs. Dates are one
+   * month apart, which the webhook's monthly schedule relies on.
+   */
+  laterInstalments: [
+    { dueAt: "2027-03-01T00:00:00+01:00", label: "1. marts" },
+    { dueAt: "2027-04-01T00:00:00+02:00", label: "1. april" },
+    { dueAt: "2027-05-01T00:00:00+02:00", label: "1. maj" },
+  ],
   /** Early-bird pricing applies to sign-ups up to and including this day. */
   earlyBirdEndsAt: "2027-01-10T23:59:59+01:00",
   earlyBirdLabel: "10. januar 2027",
@@ -22,6 +31,9 @@ export const discountedPriceOre = bloomingEra.priceOre - bloomingEra.discountOre
 
 export type PaymentPlan = "full" | "instalments";
 
+/** One payment in the instalment plan. `dueAt` is null for "today". */
+export type Instalment = { label: string; dueAt: string | null; amountOre: number };
+
 export type Pricing = {
   /** True while the early-bird discount applies. */
   earlyBird: boolean;
@@ -29,40 +41,75 @@ export type Pricing = {
   fullOre: number;
   /** Total when paying in instalments. */
   instalmentTotalOre: number;
-  /** First is paid at checkout, the rest monthly after that. */
+  /** Amounts in order: the first is paid at checkout, the rest on fixed dates. */
   instalmentsOre: number[];
+  /** The same plan with labels and due dates, for display and scheduling. */
+  schedule: Instalment[];
+  /** False once every later due date has passed. */
+  instalmentsAvailable: boolean;
 };
 
 export function isEarlyBird(now: number): boolean {
   return now <= Date.parse(bloomingEra.earlyBirdEndsAt);
 }
 
-/** Splits a total into whole-krone instalments; any remainder goes first. */
+/**
+ * Splits a total into whole-krone instalments that are equal except the last,
+ * which absorbs the rounding (17.995 kr. → 4.499 + 4.499 + 4.499 + 4.498).
+ */
 export function splitIntoInstalments(totalOre: number, count: number): number[] {
   const totalKr = Math.round(totalOre / 100);
-  const baseKr = Math.floor(totalKr / count);
-  const remainderKr = totalKr - baseKr * count;
-  return Array.from(
-    { length: count },
-    (_, index) => (baseKr + (index === 0 ? remainderKr : 0)) * 100,
+  const baseKr = Math.ceil(totalKr / count);
+  return Array.from({ length: count }, (_, index) =>
+    (index === count - 1 ? totalKr - baseKr * (count - 1) : baseKr) * 100,
   );
 }
 
-/** Prices at a given moment. Paying up front is always discounted. */
-export function getPricing(now: number): Pricing {
-  const earlyBird = isEarlyBird(now);
-  const instalmentTotalOre = earlyBird
-    ? discountedPriceOre
-    : bloomingEra.priceOre;
+/** How many of the fixed instalment dates have passed. */
+export function countPassedDueDates(now: number): number {
+  return bloomingEra.laterInstalments.filter(
+    (instalment) => Date.parse(instalment.dueAt) <= now,
+  ).length;
+}
+
+/**
+ * Prices for a given early-bird state and number of passed due dates.
+ * Rates whose date has already passed are added to today's payment.
+ */
+export function buildPricing(earlyBird: boolean, passedDueDates: number): Pricing {
+  const instalmentTotalOre = earlyBird ? discountedPriceOre : bloomingEra.priceOre;
+  const amounts = splitIntoInstalments(
+    instalmentTotalOre,
+    bloomingEra.laterInstalments.length + 1,
+  );
+  const todayOre = amounts
+    .slice(0, passedDueDates + 1)
+    .reduce((sum, amount) => sum + amount, 0);
+  const later = bloomingEra.laterInstalments
+    .slice(passedDueDates)
+    .map((instalment, index) => ({
+      label: instalment.label,
+      dueAt: instalment.dueAt,
+      amountOre: amounts[passedDueDates + 1 + index],
+    }));
+  const schedule: Instalment[] = [
+    { label: "I dag", dueAt: null, amountOre: todayOre },
+    ...later,
+  ];
+
   return {
     earlyBird,
     fullOre: discountedPriceOre,
     instalmentTotalOre,
-    instalmentsOre: splitIntoInstalments(
-      instalmentTotalOre,
-      bloomingEra.instalmentCount,
-    ),
+    instalmentsOre: schedule.map((instalment) => instalment.amountOre),
+    schedule,
+    instalmentsAvailable: later.length > 0,
   };
+}
+
+/** Prices at a given moment. Paying up front is always discounted. */
+export function getPricing(now: number): Pricing {
+  return buildPricing(isEarlyBird(now), countPassedDueDates(now));
 }
 
 const numberFormat = new Intl.NumberFormat("da-DK", {

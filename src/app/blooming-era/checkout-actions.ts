@@ -22,6 +22,8 @@ const NOT_READY =
   "Betalingen er ikke åbnet endnu. Skriv til os på mail, så hjælper vi dig.";
 const SOLD_OUT =
   "Alle pladser er desværre taget. Skriv til os, så sætter vi dig på venteliste.";
+const INSTALMENTS_CLOSED =
+  "Det er ikke længere muligt at betale i rater. Vælg at betale på én gang.";
 const SOMETHING_WRONG =
   "Noget gik galt, da vi skulle åbne betalingen. Prøv igen om lidt.";
 
@@ -39,7 +41,7 @@ function sessionParams(
   origin: string,
   expiresAt: Date,
 ): Stripe.Checkout.SessionCreateParams {
-  const [firstInstalment, ...laterInstalments] = pricing.instalmentsOre;
+  const [today, ...later] = pricing.schedule;
   // The webhook reads the agreed amounts from here, so a later price change
   // never alters what an existing customer pays.
   const metadata = {
@@ -50,6 +52,10 @@ function sessionParams(
       plan === "full" ? pricing.fullOre : pricing.instalmentTotalOre,
     ),
     instalments_ore: pricing.instalmentsOre.join(","),
+    // When the later rates start; they then follow monthly (see programme.ts).
+    first_due_at: later[0]
+      ? String(Math.floor(Date.parse(later[0].dueAt as string) / 1000))
+      : "",
   };
 
   const shared = {
@@ -92,7 +98,7 @@ function sessionParams(
         quantity: 1,
         price_data: {
           currency: bloomingEra.currency,
-          unit_amount: firstInstalment,
+          unit_amount: today.amountOre,
           product_data: {
             name: `${bloomingEra.name} – rate 1 af ${pricing.instalmentsOre.length}`,
             description: bloomingEra.description,
@@ -103,7 +109,9 @@ function sessionParams(
     payment_intent_data: { metadata, setup_future_usage: "off_session" },
     custom_text: {
       submit: {
-        message: `Dit kort gemmes sikkert hos Stripe, og de næste ${laterInstalments.length} rater à ${formatKr(laterInstalments[0])} trækkes automatisk med én måneds mellemrum. I alt ${formatKr(pricing.instalmentTotalOre)}.`,
+        message: `Dit kort gemmes sikkert hos Stripe, og de næste rater trækkes automatisk: ${later
+          .map((instalment) => `${instalment.label} ${formatKr(instalment.amountOre)}`)
+          .join(", ")}. I alt ${formatKr(pricing.instalmentTotalOre)}`,
       },
     },
   };
@@ -116,6 +124,11 @@ export async function startCheckout(
   const plan = formData.get("plan");
   if (plan !== "full" && plan !== "instalments") {
     return { message: SOMETHING_WRONG };
+  }
+
+  const pricing = getPricing(Date.now());
+  if (plan === "instalments" && !pricing.instalmentsAvailable) {
+    return { message: INSTALMENTS_CLOSED };
   }
 
   const stripe = getStripe();
@@ -134,7 +147,7 @@ export async function startCheckout(
 
     const expiresAt = new Date(Date.now() + CHECKOUT_MINUTES * 60_000);
     const session = await stripe.checkout.sessions.create(
-      sessionParams(plan, getPricing(Date.now()), await siteOrigin(), expiresAt),
+      sessionParams(plan, pricing, await siteOrigin(), expiresAt),
     );
 
     const { error } = await supabase.from("programme_bookings").insert({

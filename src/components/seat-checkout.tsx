@@ -13,28 +13,30 @@ import { usePricing } from "@/app/blooming-era/use-pricing";
 const initialState: CheckoutState = {};
 
 function describeOptions(pricing: Pricing) {
-  const [first, ...later] = pricing.instalmentsOre;
-  const equal = later.every((amount) => amount === first);
-  const count = pricing.instalmentsOre.length;
+  const [today, ...later] = pricing.schedule;
+  const dates = later.map((instalment) => instalment.label);
+  const dateList =
+    dates.length > 1
+      ? `${dates.slice(0, -1).join(", ")} og ${dates.at(-1)}`
+      : dates[0];
 
-  return [
-    {
-      plan: "full",
-      title: "Betal på én gang",
-      amount: formatKr(pricing.fullOre),
-      detail: `Spar ${formatKr(bloomingEra.discountOre)} (normalpris ${formatKr(bloomingEra.priceOre)})`,
-    },
-    {
-      plan: "instalments",
-      title: `Betal i ${count} rater`,
-      amount: equal
-        ? `${count} × ${formatKr(first)}`
-        : `I alt ${formatKr(pricing.instalmentTotalOre)}`,
-      detail: equal
-        ? `Første rate nu, derefter ${later.length} rater med én måneds mellemrum. Kun kort.`
-        : `${formatKr(first)} nu, derefter ${later.length} × ${formatKr(later[0])} med én måneds mellemrum. Kun kort.`,
-    },
-  ] as const;
+  const instalments = {
+    plan: "instalments",
+    title: `Betal i ${pricing.schedule.length} rater`,
+    amount: `${formatKr(today.amountOre)} i dag`,
+    detail: `Resten trækkes automatisk ${dateList}. I alt ${formatKr(pricing.instalmentTotalOre)} Kun kort.`,
+    featured: true,
+  } as const;
+
+  const full = {
+    plan: "full",
+    title: "Betal på én gang",
+    amount: formatKr(pricing.fullOre),
+    detail: `Spar ${formatKr(bloomingEra.discountOre)} (normalpris ${formatKr(bloomingEra.priceOre)})`,
+    featured: false,
+  } as const;
+
+  return pricing.instalmentsAvailable ? [instalments, full] : [full];
 }
 
 /** Two buttons that send the visitor to Stripe Checkout. */
@@ -70,7 +72,9 @@ export function SeatCheckout() {
             type="submit"
             name="plan"
             value={option.plan}
-            className="group flex flex-col items-start border border-earth/20 bg-linen/60 px-6 py-6 text-left transition-colors duration-300 hover:border-clay hover:bg-linen disabled:cursor-wait disabled:opacity-60"
+            className={`group flex flex-col items-start border bg-linen/60 px-6 py-6 text-left transition-colors duration-300 hover:border-clay hover:bg-linen disabled:cursor-wait disabled:opacity-60 ${
+              option.featured ? "border-accent ring-1 ring-accent" : "border-earth/20"
+            }`}
           >
             <span className="text-xs tracking-[0.2em] text-earth/60 uppercase">
               {option.title}

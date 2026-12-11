@@ -1,0 +1,94 @@
+"use client";
+
+import { bloomingEra, formatKr } from "@/app/blooming-era/programme";
+import { usePricing } from "@/app/blooming-era/use-pricing";
+
+/**
+ * The instalment plan as a short story: secure your seat today for the first
+ * rate, then the rest on fixed dates while the programme runs.
+ */
+export function PricePlan() {
+  const pricing = usePricing();
+  const [today, ...later] = pricing.schedule;
+
+  return (
+    <div>
+      <p className="font-serif text-2xl text-earth">Sikr din plads i dag for</p>
+      <p className="mt-1 font-serif text-6xl leading-none text-earth sm:text-7xl">
+        {formatKr(today.amountOre)}
+      </p>
+
+      {later.length > 0 && (
+        <>
+          <p className="mt-6 text-earth/80">
+            Resten fordeles på {later.length} rater, mens forløbet kører:
+          </p>
+          <ol className="mt-5 grid grid-cols-4 gap-2 text-center">
+            {pricing.schedule.map((instalment, index) => (
+              <li key={instalment.label} className="relative">
+                {/* Thread between the dots */}
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-[0.3rem] right-1/2 -left-1/2 h-px bg-earth/20"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`relative mx-auto block size-3 rounded-full ${
+                    index === 0 ? "bg-accent" : "bg-sand ring-1 ring-accent"
+                  }`}
+                />
+                <span className="mt-3 block text-xs tracking-[0.12em] text-earth/70 uppercase">
+                  {instalment.label}
+                </span>
+                <span className="mt-1 block font-serif text-lg text-earth sm:text-xl">
+                  {formatKr(instalment.amountOre)}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      <p className="mt-6 text-sm text-earth/70">
+        I alt {formatKr(pricing.instalmentTotalOre)} · inkl. alle moduler og
+        integrerende retreat
+      </p>
+
+      <p className="mt-6 border-l-2 border-clay pl-4 text-earth/85">
+        {pricing.earlyBird ? (
+          <>
+            Early bird til {bloomingEra.earlyBirdLabel}: du sparer{" "}
+            {formatKr(bloomingEra.discountOre)}{" "}
+            <span className="text-earth/60">
+              (normalpris {formatKr(bloomingEra.priceOre)})
+            </span>
+          </>
+        ) : (
+          <>
+            Betal på én gang og spar {formatKr(bloomingEra.discountOre)}: du
+            betaler kun{" "}
+            <strong className="font-medium text-earth">
+              {formatKr(pricing.fullOre)}
+            </strong>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** One line for the hero: what it costs to secure a seat today. */
+export function PriceTeaser() {
+  const pricing = usePricing();
+  return (
+    <p className="text-sm text-linen/85">
+      Sikr din plads for{" "}
+      <strong className="font-medium text-linen">
+        {formatKr(pricing.schedule[0].amountOre)}
+      </strong>{" "}
+      i dag · resten i rater
+    </p>
+  );
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { LoopingVideo } from "@/components/looping-video";
+import { PricePlan, PriceTeaser } from "@/components/price-plan";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -14,7 +15,8 @@ import retreatForestMeditation from "@/assets/images/retreat-forest-meditation.j
 import retreatHandOnMoss from "@/assets/images/retreat-hand-on-moss.jpg";
 import soupTable from "@/assets/images/soup-table.jpg";
 import yogaForestDeck from "@/assets/images/yoga-forest-deck.jpg";
-import { bloomingEra, discountedPriceOre, formatKr } from "./programme";
+import { faq } from "./faq";
+import { bloomingEra, formatKr } from "./programme";
 
 export const metadata: Metadata = {
   title: "Blooming Era",
@@ -256,6 +258,14 @@ const introTopics: IntroTopic[] = [
   },
 ];
 
+// Unapproved FAQ answers (e.g. refund terms) are only shown when running locally.
+const visibleFaq = faq.filter(
+  (item) => !item.draft || process.env.NODE_ENV !== "production",
+);
+
+// Link to the refund terms from the price only once they are visible.
+const showRefundLink = visibleFaq.some((item) => item.id === "refusion");
+
 /** Shared look for the summary row of a fold-out (<details>) section. */
 const summaryClass =
   "flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden";
@@ -339,7 +349,12 @@ export default function BloomingEraPage() {
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
-              <SignUpButton />
+              <div className="flex flex-col gap-3">
+                <div>
+                  <SignUpButton />
+                </div>
+                <PriceTeaser />
+              </div>
               <dl className="flex gap-8 text-sm">
                 <div>
                   <dt className="sr-only">Måneder</dt>
@@ -842,6 +857,51 @@ export default function BloomingEraPage() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="scroll-mt-8 px-5 pb-24 sm:px-8 md:pb-32 lg:px-12"
+        >
+          <div className="reveal mx-auto max-w-3xl">
+            <p className="text-center text-xs tracking-[0.28em] text-olive uppercase">
+              Godt at vide
+            </p>
+            <h2
+              id="faq-title"
+              className="mt-5 text-center font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+            >
+              Spørgsmål &amp; <em>svar</em>
+            </h2>
+            <div className="mt-12 border-b border-earth/15">
+              {visibleFaq.map((item) => (
+                <details
+                  key={item.question}
+                  id={item.id}
+                  className="group scroll-mt-8 border-t border-earth/15"
+                >
+                  <summary className={summaryClass}>
+                    <span className="font-serif text-xl text-earth sm:text-2xl">
+                      {item.question}
+                      {item.draft && (
+                        <span className="ml-3 align-middle font-sans text-[0.65rem] tracking-[0.2em] text-clay uppercase">
+                          Udkast
+                        </span>
+                      )}
+                    </span>
+                    <ToggleIcon />
+                  </summary>
+                  <div className="space-y-4 pb-7 text-lg leading-relaxed text-earth/80">
+                    {item.answer.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Price & signup */}
         <section
           id="tilmelding"
@@ -859,19 +919,9 @@ export default function BloomingEraPage() {
               >
                 Træd ind i din <em>blooming era</em>
               </h2>
-              <p className="mt-8 font-serif text-6xl text-earth">
-                {programme.price}
-              </p>
-              <p className="mt-2 text-sm text-earth/70">
-                Inkl. alle moduler og integrerende retreat
-              </p>
-              <p className="mt-6 inline-block border-l-2 border-clay pl-4 text-earth/85">
-                Betal på én gang og spar{" "}
-                {formatKr(bloomingEra.discountOre)} Du betaler kun{" "}
-                <strong className="font-medium text-earth">
-                  {formatKr(discountedPriceOre)}
-                </strong>
-              </p>
+              <div className="mt-10">
+                <PricePlan />
+              </div>
             </div>
 
             <div className="flex flex-col justify-between gap-10">
@@ -892,6 +942,16 @@ export default function BloomingEraPage() {
               className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
             >
               <SeatCheckout />
+              {showRefundLink && (
+                <p className="mt-3 text-sm text-earth/60">
+                  <a
+                    href="#refusion"
+                    className="underline underline-offset-4 hover:text-clay"
+                  >
+                    Læs om afbud og refusion
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </section>
