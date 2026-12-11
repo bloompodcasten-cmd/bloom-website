@@ -6,6 +6,11 @@ export const bloomingEra = {
   name: "Blooming Era 2027",
   description: "4 måneders forløb med 5 moduler på husbåden og integrerende retreat 18.–20. juni 2027",
   seats: 12,
+  /**
+   * While false, the sign-up buttons lead to a waitlist and checkout is closed.
+   * Set to true when sales open.
+   */
+  salesOpen: false,
   currency: "dkk",
   /** Normal price, paid in instalments after the early-bird deadline. */
   priceOre: 1_999_500,

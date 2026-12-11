@@ -121,6 +121,11 @@ export async function startCheckout(
   _previousState: CheckoutState,
   formData: FormData,
 ): Promise<CheckoutState> {
+  // Buttons are hidden while sales are closed; refuse direct calls too.
+  if (!bloomingEra.salesOpen) {
+    return { message: NOT_READY };
+  }
+
   const plan = formData.get("plan");
   if (plan !== "full" && plan !== "instalments") {
     return { message: SOMETHING_WRONG };

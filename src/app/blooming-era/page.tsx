@@ -5,6 +5,7 @@ import { PricePlan, PriceTeaser } from "@/components/price-plan";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WaitlistForm } from "@/components/waitlist-form";
 import aboutCoffee from "@/assets/images/about-coffee.jpg";
 import fruitTable from "@/assets/images/fruit-table.jpg";
 import houseboatRoom from "@/assets/images/houseboat-room.jpg";
@@ -297,7 +298,7 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
       href="#sikr-din-plads"
       className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      Tilmeld dig nu
+      {bloomingEra.salesOpen ? "Tilmeld dig nu" : "Skriv dig på ventelisten"}
       <span aria-hidden="true">→</span>
     </a>
   );
@@ -941,7 +942,7 @@ export default function BloomingEraPage() {
               id="sikr-din-plads"
               className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
             >
-              <SeatCheckout />
+              {bloomingEra.salesOpen ? <SeatCheckout /> : <WaitlistForm />}
               {showRefundLink && (
                 <p className="mt-3 text-sm text-earth/60">
                   <a

@@ -27,7 +27,13 @@ export function SiteFooter() {
           >
             Skriv til os
           </a>
-          <p className="text-linen/75">© BLOOM</p>
+          <a
+            href={`mailto:${site.contactEmail}`}
+            className="-mt-1 text-sm tracking-normal break-all normal-case text-linen underline decoration-linen/40 underline-offset-4 transition-colors hover:decoration-linen"
+          >
+            {site.contactEmail}
+          </a>
+          <p className="mt-2 text-linen/75">© BLOOM</p>
         </div>
       </div>
     </footer>

@@ -13,7 +13,9 @@ export function PricePlan() {
 
   return (
     <div>
-      <p className="font-serif text-2xl text-earth">Sikr din plads i dag for</p>
+      <p className="font-serif text-2xl text-earth">
+        {bloomingEra.salesOpen ? "Sikr din plads i dag for" : "Sikr din plads for"}
+      </p>
       <p className="mt-1 font-serif text-6xl leading-none text-earth sm:text-7xl">
         {formatKr(today.amountOre)}
       </p>
@@ -88,7 +90,7 @@ export function PriceTeaser() {
       <strong className="font-medium text-linen">
         {formatKr(pricing.schedule[0].amountOre)}
       </strong>{" "}
-      i dag · resten i rater
+      {bloomingEra.salesOpen ? "i dag" : "ved tilmelding"} · resten i rater
     </p>
   );
 }
