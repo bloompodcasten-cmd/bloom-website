@@ -71,12 +71,12 @@ const modules: Module[] = [
     titleStart: "Giv",
     titleAccent: "slip",
     tagline: "At frigøre sig selv",
-    hook: "Hvem har egentlig bestemt, hvem du skal være?",
+    hook: "Ved du allerede, hvad du har brug for at slippe?",
     description: [
-      "Du har en idé om, hvem du er. Den fornuftige. Den, der ikke laver ballade. Den, der bliver, hvor hun er, fordi det er trygt. Du har sagt det så mange gange, at du har glemt at stille spørgsmålstegn ved det.",
-      "Og hver gang du får lyst til noget nyt, kommer stemmen: Det er ikke dig. Det er for sent. Hvem tror du lige, du er?",
-      "På andet modul kigger vi på de historier, du har fortalt dig selv, og bevæger dem ud af kroppen. Det, der har holdt dig fast, får lov at slippe.",
-      "Du er ikke din gamle historie. Du kan skrive en ny.",
+      "Nogle gange ved vi det godt. Et mønster, en vane, en relation eller en gammel historie om, hvem vi er. Andre gange er det kun kroppen, der ved det – en tyngde, en uro eller en fornemmelse af, at dit liv har brug for, at noget får lov at gå.",
+      "På andet modul arbejder vi med dybt energiarbejde, hvor kroppen får lov at åbne op, lag for lag. Her slipper vi det, der er klar til at gå – også det, du endnu ikke kan sætte ord på.",
+      "Når du giver slip, skaber du plads til noget nyt.",
+      "At opdage dine gamle mønstre er nøglen til dit drømmeliv.",
     ],
   },
   {
