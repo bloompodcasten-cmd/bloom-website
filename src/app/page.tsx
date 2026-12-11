@@ -144,11 +144,32 @@ export default function Home() {
               >
                 Alt det, der vokser <em>i stilhed</em>
               </h2>
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-linen/80">
-                Vi tror på, at forandring begynder i kroppen. I de små pauser,
-                i berøringen, i maden vi deler og samtalerne, hvor vi tør vise
-                os. Derfra kan livet folde sig ud.
-              </p>
+              <div className="mt-8 max-w-md space-y-5 text-lg leading-relaxed text-linen/80">
+                <p>
+                  BLOOM handler om at folde livet ud indefra. Ikke ved at blive
+                  en ny version af os selv, men ved at vende hjem til den, vi
+                  hele tiden har været.
+                </p>
+                <p>
+                  Vi tror på, at forandring begynder i kroppen. I de små pauser,
+                  i berøringen, i maden vi deler og samtalerne, hvor vi tør vise
+                  os. Når vi lytter til kroppen og ikke kun til hovedet, begynder
+                  vi at mærke, hvad der føles sandt.
+                </p>
+                <p>
+                  Vi lader os guide af naturens rytme. Vinteren inviterer til ro
+                  og fordybelse, efteråret til at give slip, foråret til at spire
+                  og sommeren til at folde sig ud. Også vi har brug for alle
+                  årstider for at blomstre.
+                </p>
+                <p>
+                  Vi har ikke alle svarene. Men vi tror på de ærlige samtaler, på
+                  at nyde, før vi yder, og på, at din tidslinje er din.{" "}
+                  <em className="font-serif text-xl text-linen">
+                    Du er ikke bagud – du er på vej.
+                  </em>
+                </p>
+              </div>
             </div>
           </div>
         </section>

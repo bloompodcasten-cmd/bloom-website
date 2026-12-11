@@ -40,6 +40,8 @@ type Module = {
   titleStart: string;
   titleAccent: string;
   tagline: string;
+  /** A question that speaks straight to her, shown before the description. */
+  hook: string;
   /** One entry per paragraph. */
   description: string[];
 };
@@ -53,10 +55,12 @@ const modules: Module[] = [
     titleStart: "Kom",
     titleAccent: "hjem",
     tagline: "At vende blikket indad",
+    hook: "Kører møllen bare derudad?",
     description: [
-      "Første dag handler om at give dig selv plads til at stoppe op, trække vejret og mærke dig selv – måske på en måde, du ikke har gjort længe.",
-      "Vi bevæger os fra hovedet og ned i kroppen, skaber ro til at lytte indad og mærke, hvad der rører sig i dig lige nu.",
-      "Du får mulighed for at genopdage forbindelsen til dig selv, mærke dine behov og længsler og blive mere klar på, hvad der føles vigtigt for dig at træde endnu mere ind i.",
+      "Du står op, går på arbejde, får hverdagen til at hænge sammen – og gør det hele igen i morgen. Udefra ser det fint ud. Men indeni mærker du, at noget mangler, og du ved ikke helt, hvad det er.",
+      "Du har spurgt dig selv igen og igen: Hvad vil jeg egentlig? Hvad drømmer jeg om? Og du kommer ingen vegne. For svaret findes ikke i hovedet. Det ligger i kroppen, under alt det, du har travlt med.",
+      "Den første søndag får du rummet til at finde det. En hel dag på husbåden, hvor du lander i kroppen, kommer til ro og begynder at mærke dig selv igen – og det liv, du længes efter.",
+      "Hvis du vil have noget nyt, må du gøre noget nyt. Det her er første skridt hjem til dig selv.",
     ],
   },
   {
@@ -67,10 +71,12 @@ const modules: Module[] = [
     titleStart: "Giv",
     titleAccent: "slip",
     tagline: "At frigøre sig selv",
+    hook: "Hvem har egentlig bestemt, hvem du skal være?",
     description: [
-      "Vi sætter fokus på de bevidste og ubevidste historier, overbevisninger og mønstre, vi bærer med os, og som måske holder os tilbage fra at leve det liv, vi inderst inde ønsker.",
-      "Vi arbejder med at blive bevidste om de begrænsninger, vi ubevidst har skabt for os selv, og begynder at løsne grebet om det, der ikke længere tjener os.",
-      "Vi åbner op for følelsen af, at alt er muligt, når vi slipper de begrænsninger, vi har skabt for os selv, og begynder at stole på vores egen kraft.",
+      "Du har en idé om, hvem du er. Den fornuftige. Den, der ikke laver ballade. Den, der bliver, hvor hun er, fordi det er trygt. Du har sagt det så mange gange, at du har glemt at stille spørgsmålstegn ved det.",
+      "Og hver gang du får lyst til noget nyt, kommer stemmen: Det er ikke dig. Det er for sent. Hvem tror du lige, du er?",
+      "På andet modul kigger vi på de historier, du har fortalt dig selv, og bevæger dem ud af kroppen. Det, der har holdt dig fast, får lov at slippe.",
+      "Du er ikke din gamle historie. Du kan skrive en ny.",
     ],
   },
   {
@@ -81,10 +87,11 @@ const modules: Module[] = [
     titleStart: "Tænd din",
     titleAccent: "gnist",
     tagline: "At vække lysten",
+    hook: "Kan du huske, hvordan det føltes at glæde dig til noget?",
     description: [
-      "Vi inviterer mere livsglæde, frihed og lethed ind og vækker den legende, nysgerrige og kreative side af os selv. Vi vækker vores indre barn og giver plads til at udforske nye sider af os selv.",
-      "Gennem dans og intuitiv bevægelse vækker vi vores hjertes længsler og åbner op for drømme, leg, kreativitet og livsfuldhed.",
-      "Vi mærker, hvad der tænder os, vækker vores begejstring og giver os energi. Vi genfinder troen på os selv og modet til at følge det, der kalder på os – og bliver medskabere af et liv, der føles som vores eget.",
+      "Weekenderne går med vasketøj, aftaler og at lade op til næste uge. Du er ikke ulykkelig. Du er bare blevet lidt flad. Lysten og det drive, du engang havde, er blevet stille.",
+      "På tredje modul danser vi, leger og bevæger os, til kroppen vågner. Ingen skal kunne trinene, og ingen kigger. Det er her, energien kommer tilbage – og med den svarene på, hvad du egentlig har lyst til.",
+      "Lysten er ikke væk. Den har bare ventet på, at du gav den plads.",
     ],
   },
   {
@@ -95,10 +102,12 @@ const modules: Module[] = [
     titleStart: "Find din",
     titleAccent: "stemme",
     tagline: "At træde ind i sit eget udtryk",
+    hook: "Hvornår sagde du sidst, hvad du selv ville?",
     description: [
-      "Vi går på opdagelse i vores individuelle kvaliteter, styrker og unikke evner. Vi bliver mere bevidste om det, vi hver især rummer, og begynder at læne os endnu mere ind i vores eget unikke udtryk.",
-      "Vi arbejder med at åbne op for vores indre stemme og livskraft, så vi kan give mere plads til den, vi er, og det, vi hver især er her for at udtrykke og skabe.",
-      "Vi finder styrken i vores eget udtryk og opdager, hvordan det kan blive et anker, vi kan stå stærkt i og vende tilbage til, når vi bevæger os gennem livet.",
+      "Du ved præcis, hvad alle andre har brug for. Kollegerne, familien, vennerne. Men når nogen spørger, hvad du vil, trækker du på skuldrene og siger: Det er lige meget.",
+      "Det er ikke lige meget. Du har bare øvet dig så længe i at gøre dig lille, at din egen stemme er blevet svær at høre.",
+      "På fjerde modul finder vi den igen. Vi arbejder med dine styrker, dine grænser og det, du har på hjertet – og du øver dig i at sige det højt, i et rum med kvinder, der hepper på dig.",
+      "Din stemme har ventet længe nok.",
     ],
   },
   {
@@ -109,10 +118,11 @@ const modules: Module[] = [
     titleStart: "Ej din",
     titleAccent: "power",
     tagline: "At stå ved den, du er",
+    hook: "Hvad nu, hvis du holdt op med at vente på det rigtige tidspunkt?",
     description: [
-      "På dette modul arbejder vi med at stå ved den, vi er, og turde være mere autentiske i vores måde at være i verden på. Vi går tættere på vores egen kerne og mærker, hvad det vil sige at stå stærkt i os selv uden at tilpasse os eller holde dele af os tilbage.",
-      "Vi øver os i at læne os ind i vores eget udtryk, eje vores styrker og give plads til den, vi inderst inde er.",
-      "Vi finder styrken i vores eget udtryk og opdager, hvordan det kan blive et anker, vi kan stå stærkt i og vende tilbage til, når vi bevæger os gennem livet.",
+      "Du har mærket det de sidste måneder. Roen. Lysten. Din egen stemme. Men du kender også frygten for, at det hele forsvinder, når hverdagen tager over igen mandag morgen.",
+      "På sidste modul samler vi trådene og forankrer det hele i kroppen, så det bliver ved med at være dit. Du sætter ord på, hvad du drømmer om, og tager de første skridt mod det.",
+      "Du går herfra mere hjemme i dig selv – og med modet til at leve det liv, du har mærket.",
     ],
   },
 ];
@@ -667,6 +677,9 @@ export default function BloomingEraPage() {
                   <div className="pb-10 md:ml-[16.5rem]">
                     <p className="font-serif text-xl text-earth/70 italic">
                       {module.tagline}
+                    </p>
+                    <p className="mt-6 max-w-md font-serif text-2xl leading-snug text-earth sm:text-3xl">
+                      {module.hook}
                     </p>
                     <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-earth/75">
                       {module.description.map((paragraph) => (
