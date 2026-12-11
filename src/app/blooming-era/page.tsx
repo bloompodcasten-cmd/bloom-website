@@ -73,8 +73,8 @@ const modules: Module[] = [
     tagline: "At frigøre sig selv",
     hook: "Ved du allerede, hvad du har brug for at slippe?",
     description: [
-      "Nogle gange ved vi det godt. Et mønster, en vane, en relation eller en gammel historie om, hvem vi er. Andre gange er det kun kroppen, der ved det – en tyngde, en uro eller en fornemmelse af, at dit liv har brug for, at noget får lov at gå.",
-      "På andet modul arbejder vi med dybt energiarbejde, hvor kroppen får lov at åbne op, lag for lag. Her slipper vi det, der er klar til at gå – også det, du endnu ikke kan sætte ord på.",
+      "Måske kan du ikke sætte ord på det. Men du kender følelsen. Når du ligger vågen, og tankerne kører i ring. Når skuldrene stadig sidder oppe ved ørerne, selvom ugen er slut. Når du gør det samme igen og igen og godt ved, at det ikke gør dig godt – men alligevel ikke kan lade være.",
+      "På andet modul arbejder vi med dybt energiarbejde, hvor kroppen får lov at åbne op, lag for lag. Her slipper vi det, der er klar til at gå – også det, du ikke vidste, du bar rundt på.",
       "Når du giver slip, skaber du plads til noget nyt.",
       "At opdage dine gamle mønstre er nøglen til dit drømmeliv.",
     ],
@@ -87,9 +87,9 @@ const modules: Module[] = [
     titleStart: "Tænd din",
     titleAccent: "gnist",
     tagline: "At vække lysten",
-    hook: "Kan du huske, hvordan det føltes at glæde dig til noget?",
+    hook: "Hvor blev din gnist af?",
     description: [
-      "Weekenderne går med vasketøj, aftaler og at lade op til næste uge. Du er ikke ulykkelig. Du er bare blevet lidt flad. Lysten og det drive, du engang havde, er blevet stille.",
+      "Du kan ikke huske, hvornår du sidst mærkede dig selv. Du overlever i stedet for at leve. Men inderst inde ved vi godt, at vi har alt, hvad vi skal bruge. Du er allerede levende, legende og magnetisk. Du er en sommerfugl, der bare har glemt, at hun kan flyve.",
       "På tredje modul danser vi, leger og bevæger os, til kroppen vågner. Ingen skal kunne trinene, og ingen kigger. Det er her, energien kommer tilbage – og med den svarene på, hvad du egentlig har lyst til.",
       "Lysten er ikke væk. Den har bare ventet på, at du gav den plads.",
     ],
