@@ -172,7 +172,7 @@ type Moment =
 // A wide photo of the circle, then image and clip pairs that swap sides on each row.
 const sundayMomentsBefore: Moment[] = [
   { kind: "image", src: houseboatRoom, alt: "Husbådens sal med puder lagt i en cirkel på gulvet, grønne grene og tændte lys." },
-  { kind: "video", name: "houseboat-circle-meditation", alt: "Deltagere sidder i stille meditation i cirklen ved husbådens vinduer ud mod vandet." },
+  { kind: "video", name: "houseboat-window-movement", alt: "En kvinde bevæger sig roligt med lukkede øjne foran husbådens store vinduer ud mod vandet." },
   { kind: "image", src: soupTable, alt: "Frokost på husbåden: gul suppe, brød, bløde æg og stearinlys mellem efterårsblade." },
   { kind: "image", src: fruitTable, alt: "Snacks på et træbord i solen: mandler, valnødder, druer og æbler." },
   { kind: "video", name: "houseboat-rest", alt: "En stille pause på husbåden: røg fra brændeovnen og efterårsblade på bordet, mens deltagere hviler på gulvet." },
