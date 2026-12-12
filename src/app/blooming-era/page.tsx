@@ -141,8 +141,11 @@ const retreat = {
   videoLabel:
     "Deltagere danser frit på en træterrasse omgivet af gyldne efterårstræer.",
   tagline: "Skab et liv i kontakt med din intuition",
-  description:
-    "Forløbet kulminerer i Sverige på Möllan til en vidunderlig weekend med smæk på velvære, næring, nydelse og kreativitet. Med bare fusser suger vi vibrationer til os, giver kroppen lov til at føre os, hopper i søen og får varmen i saunaen. Vi bevæger os sammen hver morgen i den smukke shala, bliver forkælet med det lækreste hjemmedyrkede mad og går på opdagelse i den rå svenske natur, som vækker alle vores sanser. Vi dyrker det kreative, vækker vores indre legebarn og løfter hinanden. Det bliver dybt og let på samme tid – med så meget tid og plads til forandring og forankring.",
+  description: [
+    "Forløbet kulminerer i Sverige på Möllan til en vidunderlig weekend med smæk på velvære, næring, nydelse og kreativitet. Med bare fusser suger vi vibrationer til os, giver kroppen lov til at føre os, hopper i søen og får varmen i saunaen.",
+    "Vi bevæger os sammen hver morgen i den smukke shala, bliver forkælet med det lækreste hjemmedyrkede mad og går på opdagelse i den rå svenske natur, som vækker alle vores sanser. Vi dyrker det kreative, vækker vores indre legebarn og løfter hinanden.",
+    "Det bliver dybt og let på samme tid – med så meget tid og plads til forandring og forankring.",
+  ],
 };
 
 // Programme for a typical Sunday.
@@ -754,9 +757,14 @@ export default function BloomingEraPage() {
             <p className="mt-4 font-serif text-2xl text-earth/80 italic">
               {retreat.tagline}
             </p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-earth/80">
-              {retreat.description}
-            </p>
+            {retreat.description.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={`${index === 0 ? "mt-6" : "mt-4"} max-w-xl text-lg leading-relaxed text-earth/80`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <ul className="reveal grid grid-cols-2 gap-3 md:col-span-5 md:col-start-8 md:gap-4">
