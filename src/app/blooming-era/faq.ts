@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 import { bloomingEra } from "./programme";
 
 /**
@@ -58,20 +60,23 @@ export const faq: FaqItem[] = [
   },
   {
     question: "Hvad hvis jeg ikke kan deltage en af søndagene?",
-    answer: ["[Udkast – skal aftales: hvad gør man, hvis man må melde afbud til et modul?]"],
-    draft: true,
+    answer: [
+      "Så vil vi savne dig den søndag. Forløbet fortsætter, og du er velkommen igen til næste modul. Prisen er den samme, også selvom du ikke kan være med alle dage.",
+    ],
   },
   {
     question: "Hvordan kommer jeg til Möllan?",
-    answer: ["[Udkast – skal aftales: transport, samkørsel og hvornår man ankommer.]"],
-    draft: true,
+    answer: [
+      "Möllan ligger ved Åseda i Småland, ca. 4 timer i bil fra København. Kør over Øresundsbroen ad E20, fortsæt op gennem Sverige (fx ad E22 og rute 23 eller rute 37), og tag de sidste lokale veje ind mod Åseda.",
+      "Samkørsel er en hyggelig mulighed, og den aftaler I indbyrdes i gruppen.",
+    ],
   },
   {
     question: "Hvad hvis jeg fortryder eller bliver forhindret?",
     id: "refusion",
     answer: [
-      "[Udkast – refusionspolitik skal aftales: fx frist for fuld refusion, mulighed for at give pladsen videre og hvad der gælder for rater.]",
+      "Din tilmelding er bindende, og vi kan desværre ikke refundere betalingen. Det gælder også de rater, der endnu ikke er trukket.",
+      `Bliver du forhindret, er du velkommen til at give din plads videre til en anden kvinde. Skriv til os på ${site.contactEmail}, så ordner vi det praktiske.`,
     ],
-    draft: true,
   },
 ];
