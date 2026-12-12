@@ -482,7 +482,7 @@ export default function BloomingEraPage() {
               <p className="mt-8 max-w-md text-lg leading-relaxed text-earth/80">
                 Kernen i forløbet er Living Yolates — vores morgenpraksis, hvor
                 yoga, pilates og dans smelter sammen med åndedræt, nærvær og
-                refleksion.
+                dybt energiarbejde.
               </p>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-earth/80">
                 Som deltager får du også adgang til{" "}
