@@ -54,9 +54,8 @@ export const faq: FaqItem[] = [
   {
     question: "Skal jeg have erfaring med yoga, pilates eller dans?",
     answer: [
-      "Nej. Forløbet er for alle kroppe og alle niveauer. Vi guider dig hele vejen, og du mærker selv, hvor meget du vil give.",
+      "Nej. Forløbet er for alle kroppe og alle niveauer. Vi guider dig hele vejen, og du mærker selv, hvor meget du vil give. Det er dig, der kender din krop bedst.",
     ],
-    draft: true,
   },
   {
     question: "Hvad hvis jeg ikke kan deltage en af søndagene?",
