@@ -514,12 +514,19 @@ export default function BloomingEraPage() {
               </span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-earth/80">
-              Dagen starter kl. 10 på husbåden. Vi bevæger os sammen,
-              grounder, giver slip og tuner ind på dagens tema. Midt på dagen
-              serverer vi en nærende hjemmelavet frokostskål, som du kan nyde
-              ved vandet. Resten af dagen fordyber vi os i visdom, øvelser og
-              varmer os på brændeovnen, inden du går på land kl. 17 med
-              løftet blik.
+              {/* Each part of the day on its own line on phones; one flowing paragraph from sm up. */}
+              <span className="block sm:inline">
+                Dagen starter kl. 10 på husbåden. Vi bevæger os sammen,
+                grounder, giver slip og tuner ind på dagens tema.
+              </span>{" "}
+              <span className="mt-4 block sm:mt-0 sm:inline">
+                Midt på dagen serverer vi en nærende hjemmelavet frokostskål,
+                som du kan nyde ved vandet.
+              </span>{" "}
+              <span className="mt-4 block sm:mt-0 sm:inline">
+                Resten af dagen fordyber vi os i visdom, øvelser og varmer os
+                på brændeovnen, inden du går på land kl. 17 med løftet blik.
+              </span>
             </p>
           </div>
 
