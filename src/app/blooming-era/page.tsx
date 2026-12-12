@@ -516,8 +516,10 @@ export default function BloomingEraPage() {
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-earth/80">
               Dagen starter kl. 10 på husbåden. Vi bevæger os sammen,
               grounder, giver slip og tuner ind på dagens tema. Midt på dagen
-              spiser vi en nærende frokost på vandet. Resten af dagen
-              fordyber vi os i modulets tema.
+              serverer vi en nærende hjemmelavet frokostskål, som du kan nyde
+              ved vandet. Resten af dagen fordyber vi os i visdom, øvelser og
+              varmer os på brændeovnen, inden du går på land kl. 17 med
+              løftet blik.
             </p>
           </div>
 
