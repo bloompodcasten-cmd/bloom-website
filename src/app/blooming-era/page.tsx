@@ -554,7 +554,7 @@ export default function BloomingEraPage() {
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Dagens forløb
               </p>
-              <p className="mt-5 font-serif text-4xl leading-tight text-earth">
+              <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth sm:text-4xl sm:whitespace-normal">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
               <p className="mt-4 font-serif text-xl leading-snug text-earth/70 italic">
