@@ -722,7 +722,7 @@ export default function BloomingEraPage() {
             </p>
             <h2
               id="retreat-title"
-              className="mt-5 font-serif text-5xl leading-[0.95] sm:text-7xl"
+              className="mt-5 font-serif text-[min(3rem,11vw)] leading-[0.95] whitespace-nowrap sm:text-7xl sm:whitespace-normal"
             >
               Et retreat at <em>blomstre</em> i
             </h2>
@@ -780,7 +780,7 @@ export default function BloomingEraPage() {
               </p>
               <details className="group mt-5 border-b border-earth/15">
                 <summary className={`${summaryClass} items-end`}>
-                  <h2 className="font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                  <h2 className="font-serif text-[min(2.25rem,7.5vw)] leading-tight whitespace-nowrap text-earth md:text-[min(2.5rem,3.4vw)]">
                     Hvem er Blooming Era <em>til?</em>
                   </h2>
                   <ToggleIcon />
@@ -804,7 +804,7 @@ export default function BloomingEraPage() {
               </p>
               <details className="group mt-5 border-b border-earth/15">
                 <summary className={`${summaryClass} items-end`}>
-                  <h2 className="font-serif text-5xl leading-[0.95] text-earth sm:text-6xl">
+                  <h2 className="font-serif text-[min(2.25rem,7.5vw)] leading-tight whitespace-nowrap text-earth md:text-[min(2.5rem,3.4vw)]">
                     Hvad tager du med <em>hjem?</em>
                   </h2>
                   <ToggleIcon />
