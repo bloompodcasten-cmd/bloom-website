@@ -27,8 +27,8 @@ export const bloomingEra = {
     { dueAt: "2027-05-01T00:00:00+02:00", label: "1. maj" },
   ],
   /** Early-bird pricing applies to sign-ups up to and including this day. */
-  earlyBirdEndsAt: "2027-01-10T23:59:59+01:00",
-  earlyBirdLabel: "10. januar 2027",
+  earlyBirdEndsAt: "2027-01-04T23:59:59+01:00",
+  earlyBirdLabel: "4. januar 2027",
 } as const;
 
 /** Price with a discount (17.995 kr.). */
