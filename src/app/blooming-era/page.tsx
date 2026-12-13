@@ -155,8 +155,8 @@ const sampleDay = [
   { time: "12.45", activity: "Stilhed", detail: "Silent og dagbog" },
   { time: "13.00", activity: "Frokost på vandet", detail: "Nærende frokostskål og lækre drikke" },
   { time: "14.00", activity: "Stræk og stilhed", detail: "Stræk og massage" },
-  { time: "14.15", activity: "Sharing circle", detail: "Vi deler det, der rører sig" },
-  { time: "16.00", activity: "Pause", detail: "Snack, te og tis" },
+  { time: "14.15", activity: "Workshop", detail: "I dagens tema" },
+  { time: "16.00", activity: "Pause", detail: "Snack, te, tis og havdyp" },
   { time: "16.15", activity: "Vi samler dagen", detail: "Øvelser og hjemmepraksis" },
   { time: "17.00", activity: "Tak for i dag", detail: "" },
 ];
@@ -255,6 +255,7 @@ const introTopics: IntroTopic[] = [
       "Dans og frisættelse, som åbner til lethed, kreativitet og livsfuldhed, som alle vores celler lapper i sig",
       "Pilates, der forstærker dit fundament, din kerne og din holdning til livet",
       "Yoga og bevidst åndedræt, der skaber centrering og cyklisk bevægelse i dig og dét liv, du vil skabe",
+      "Mindset og mentale øvelser, der udfordrer gamle overbevisninger",
       "Transformerende praksisser, der hjælper dig med at mærke din intuition, dyrke den og handle på dét, du længes efter",
     ],
   },
@@ -558,8 +559,8 @@ export default function BloomingEraPage() {
               <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth sm:text-4xl sm:whitespace-normal">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
-              <p className="mt-4 font-serif text-xl leading-snug text-earth/70 italic">
-                … som vil føles som et heldagsretreat fyldt med visdom.
+              <p className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug text-earth/70 italic">
+                “Alt det, du længes efter, bor allerede i dig.” Spørgsmålet er bare, om du skaber plads til at folde det ud.
               </p>
             </div>
 
