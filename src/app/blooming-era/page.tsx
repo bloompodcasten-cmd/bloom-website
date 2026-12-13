@@ -97,7 +97,7 @@ const modules: Module[] = [
     date: "Søndag 2. maj 2027",
     isoDate: "2027-05-02",
     keyword: "Udtryk",
-    titleStart: "Find din",
+    titleStart: "Åben din",
     titleAccent: "stemme",
     tagline: "At træde ind i sit eget udtryk",
     hook: "Hvornår sagde du sidst, hvad du selv ville?",
@@ -551,7 +551,7 @@ export default function BloomingEraPage() {
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Dagens forløb
               </p>
-              <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth sm:text-4xl sm:whitespace-normal">
+              <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth md:text-[min(2.125rem,2.5vw)]">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
               <p className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug text-earth/70 italic">
@@ -605,13 +605,8 @@ export default function BloomingEraPage() {
           </div>
 
           <ul className="reveal mx-auto mt-24 grid max-w-7xl grid-cols-2 gap-3 md:mt-36 md:grid-cols-4 md:gap-5">
-            {sundayMomentsAfter.map((moment, index) => (
-              <li
-                key={moment.alt}
-                className={`relative aspect-[4/5] overflow-hidden ${
-                  index % 2 === 1 ? "md:translate-y-10" : ""
-                }`}
-              >
+            {sundayMomentsAfter.map((moment) => (
+              <li key={moment.alt} className="relative aspect-[4/5] overflow-hidden">
                 <Moment moment={moment} sizes="(max-width: 768px) 50vw, 25vw" />
               </li>
             ))}
