@@ -554,12 +554,11 @@ export default function BloomingEraPage() {
               <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth md:text-[min(2.125rem,2.5vw)]">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
-              <p className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug text-earth/70 italic">
-                <strong className="mb-4 block font-bold text-accent">
-                  “Alt det, du længes efter, bor allerede i dig.”
-                </strong>
-                Spørgsmålet er bare, om du skaber plads til at folde det ud.
-              </p>
+              <blockquote className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug font-bold text-accent italic">
+                “Alt det, du længes efter, bor allerede i dig.
+                <br />
+                Spørgsmålet er bare, om du skaber plads til at folde det ud.”
+              </blockquote>
             </div>
 
             <details className="group reveal border-y border-earth/15 md:col-span-7 md:col-start-6 md:self-start">
