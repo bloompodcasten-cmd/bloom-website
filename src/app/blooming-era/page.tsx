@@ -837,10 +837,12 @@ export default function BloomingEraPage() {
             Line K <em>&amp;</em> Paula
           </h2>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-earth/80">
-            Vi er stemmerne bag BLOOM. Vi har skabt Blooming Era som det
-            forløb, vi selv ville ønske at give os selv: et trygt og levende
-            rum, hvor du kan finde tilbage til dig selv og begynde at leve det
-            liv, du drømmer om.
+            Vi er stemmerne bag BLOOM.
+            <br />
+            Vi har skabt Blooming Era som det forløb, vi selv manglede. Én er
+            ild, én er ro.
+            <br />
+            Sammen holder vi et rum, hvor du både bliver udfordret og støttet.
           </p>
           <div className="relative mx-auto mt-14 aspect-[4/3] w-full max-w-2xl overflow-hidden">
             <Image
