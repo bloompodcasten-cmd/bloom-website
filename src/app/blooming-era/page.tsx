@@ -758,6 +758,17 @@ export default function BloomingEraPage() {
                 Anika, deltager på retreat
               </figcaption>
             </figure>
+            <figure className="mt-12 max-w-xl md:mt-14">
+              <blockquote className="font-serif text-[min(1.5rem,6vw)] leading-snug font-bold text-pretty text-accent italic sm:text-3xl">
+                “Jeres evne til at holde rum for alle følelser, der kommer op, er
+                virkelig unik og føles så tryg og dyneblød at læne sig ind i.
+                Den cykliske bevægelse i naturen, som I inddrager i jeres
+                undervisning, føles så nærende for mit system.”
+              </blockquote>
+              <figcaption className="mt-5 text-xs tracking-[0.28em] text-earth/60 uppercase">
+                Ida, deltager på retreat
+              </figcaption>
+            </figure>
           </div>
 
           <ul className="reveal grid grid-cols-2 gap-3 md:col-span-5 md:col-start-8 md:gap-4">
