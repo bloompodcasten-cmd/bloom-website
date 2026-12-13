@@ -57,9 +57,7 @@ const modules: Module[] = [
     tagline: "At vende blikket indad",
     hook: "Kører møllen bare derudad?",
     description: [
-      "Du står op, går på arbejde, får hverdagen til at hænge sammen – og gør det hele igen i morgen. Udefra ser det fint ud. Men indeni mærker du, at noget mangler, og du ved ikke helt, hvad det er.",
-      "Du har spurgt dig selv igen og igen: Hvad vil jeg egentlig? Hvad drømmer jeg om? Og du kommer ingen vegne. For svaret findes ikke i hovedet. Det ligger i kroppen, under alt det, du har travlt med.",
-      "Den første søndag får du rummet til at finde det. En hel dag på husbåden, hvor du lander i kroppen, kommer til ro og begynder at mærke dig selv igen – og det liv, du længes efter.",
+      "Den første søndag får du rummet til at lande i dig selv. En hel dag på husbåden, hvor du kommer til ro og begynder at mærke dig selv igen – og det liv, du længes efter.",
       "Hvis du vil have noget nyt, må du gøre noget nyt. Det her er første skridt hjem til dig selv.",
     ],
   },
