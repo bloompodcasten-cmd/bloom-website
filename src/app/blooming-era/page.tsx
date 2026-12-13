@@ -546,7 +546,13 @@ export default function BloomingEraPage() {
             })}
           </ul>
 
-          <div className="mx-auto mt-24 grid max-w-6xl gap-10 md:mt-36 md:grid-cols-12 md:gap-12">
+          <blockquote className="reveal mx-auto mt-24 max-w-5xl text-center font-serif text-[min(1.5rem,6vw)] leading-snug font-bold text-accent italic sm:text-3xl md:mt-36 md:text-5xl md:leading-tight">
+            “Alt det, du længes efter, bor allerede i dig.
+            <br />
+            Spørgsmålet er bare, om du skaber plads til at folde det ud.”
+          </blockquote>
+
+          <div className="mx-auto mt-20 grid max-w-6xl gap-10 md:mt-28 md:grid-cols-12 md:gap-12">
             <div className="reveal md:col-span-4">
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
                 Dagens forløb
@@ -554,11 +560,6 @@ export default function BloomingEraPage() {
               <p className="mt-5 font-serif text-[min(2.25rem,8.4vw)] leading-tight whitespace-nowrap text-earth md:text-[min(2.125rem,2.5vw)]">
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
-              <blockquote className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug font-bold text-accent italic">
-                “Alt det, du længes efter, bor allerede i dig.
-                <br />
-                Spørgsmålet er bare, om du skaber plads til at folde det ud.”
-              </blockquote>
             </div>
 
             <details className="group reveal border-y border-earth/15 md:col-span-7 md:col-start-6 md:self-start">
