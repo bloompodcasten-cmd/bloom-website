@@ -130,7 +130,7 @@ const modules: Module[] = [
 const included = [
   "5 moduler på husbåden i Sluseholmen, kl. 10–17",
   "Integrerende retreat på Möllan 18.–20. juni",
-  "Nærende frokostskål og lækre drikke hver søndag",
+  "Nærende frokostskål og lækre kolde og varme drikke hver søndag",
   "Din journal, der følger dig gennem fire måneder",
   "Adgang til Living Yolates Circle",
   "Et lille fællesskab på maks. 12 deltagere",
@@ -153,7 +153,7 @@ const sampleDay = [
   { time: "10.00", activity: "Cirkel", detail: "Meditation, navn og følelse" },
   { time: "11.00", activity: "Bevægelse", detail: "Living Yolates" },
   { time: "12.45", activity: "Stilhed", detail: "Silent og dagbog" },
-  { time: "13.00", activity: "Frokost på vandet", detail: "Nærende frokostskål og lækre drikke" },
+  { time: "13.00", activity: "Frokost på vandet", detail: "Nærende frokostskål og lækre kolde og varme drikke" },
   { time: "14.00", activity: "Stræk og stilhed", detail: "Stræk og massage" },
   { time: "14.15", activity: "Workshop", detail: "I dagens tema" },
   { time: "16.00", activity: "Pause", detail: "Snack, te, tis og havdyp" },
