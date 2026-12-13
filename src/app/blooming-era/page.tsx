@@ -490,8 +490,8 @@ export default function BloomingEraPage() {
                 <strong className="font-medium text-earth">
                   Living Yolates Circle
                 </strong>{" "}
-                – et online community med en overflod af inspirerende
-                materiale til din hjemmepraksis.
+                – et online community, så du kan vedligeholde og integrere
+                dét, der kommer op på forløbet, hjemme i din hverdag.
               </p>
             </div>
           </div>
