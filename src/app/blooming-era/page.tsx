@@ -166,10 +166,10 @@ const forWhom = [
 
 const takeHome = [
   "En dybere kontakt til dig selv, din krop og din intuition.",
+  "En ny ro, du kan finde tilbage til – også når hverdagen tager over.",
+  "Modet til at slippe de gamle mønstre, der har holdt dig tilbage.",
+  "En tydeligere fornemmelse af, hvad du ønsker mere af i dit liv.",
   "Living Yolates som en praksis, du kan vende tilbage til.",
-  "Din journal fuld af refleksioner, indsigter og drømme.",
-  "En klar intention og retning for dit drømmeliv.",
-  "Et fællesskab, der har fulgt dig hele vejen.",
 ];
 
 
