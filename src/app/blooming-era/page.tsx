@@ -158,10 +158,10 @@ const sampleDay = [
 ];
 
 const forWhom = [
-  "Du mærker, at noget nyt vil frem — men ved endnu ikke helt hvad.",
+  "Du mærker, at noget nyt vil frem — men ved endnu ikke helt hvordan.",
   "Du længes efter at mærke dig selv, din krop og din lyst igen.",
   "Du er klar til at give slip på det, der holder dig tilbage.",
-  "Du savner et trygt fællesskab, hvor du kan være helt dig.",
+  "Du savner et trygt fællesskab, hvor du kan være hele dig.",
 ];
 
 const takeHome = [
@@ -770,7 +770,7 @@ export default function BloomingEraPage() {
           <div className="mx-auto grid max-w-7xl gap-16 px-5 pt-24 pb-12 sm:px-8 md:grid-cols-2 md:gap-20 md:pt-32 md:pb-16 lg:px-12">
             <div className="reveal">
               <p className="text-xs tracking-[0.28em] text-olive uppercase">
-                Er det noget for dig?
+                Er du klar?
               </p>
               <details className="group mt-5 border-b border-earth/15">
                 <summary className={`${summaryClass} items-end`}>
@@ -805,13 +805,11 @@ export default function BloomingEraPage() {
                 </summary>
               <ul className="mt-4 space-y-6 pb-8">
                 {takeHome.map((item) => (
-                  <li key={item} className="flex gap-5 border-t border-earth/15 pt-6">
-                    <span aria-hidden="true" className="text-clay">
-                      ✦
-                    </span>
-                    <span className="text-lg leading-relaxed text-earth/85">
-                      {item}
-                    </span>
+                  <li
+                    key={item}
+                    className="border-t border-earth/15 pt-6 font-serif text-2xl leading-snug text-earth"
+                  >
+                    {item}
                   </li>
                 ))}
               </ul>
