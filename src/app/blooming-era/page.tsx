@@ -555,7 +555,10 @@ export default function BloomingEraPage() {
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
               <p className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug text-earth/70 italic">
-                “Alt det, du længes efter, bor allerede i dig.” Spørgsmålet er bare, om du skaber plads til at folde det ud.
+                <strong className="font-bold text-earth">
+                  “Alt det, du længes efter, bor allerede i dig.”
+                </strong>{" "}
+                Spørgsmålet er bare, om du skaber plads til at folde det ud.
               </p>
             </div>
 
