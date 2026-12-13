@@ -152,7 +152,7 @@ const sampleDay = [
   { time: "14.00", activity: "Stræk og stilhed", detail: "Stræk og massage" },
   { time: "14.15", activity: "Workshop", detail: "I dagens tema" },
   { time: "16.00", activity: "Pause", detail: "Snack, te, tis og havdyp" },
-  { time: "16.15", activity: "Vi samler dagen", detail: "Øvelser og hjemmepraksis" },
+  { time: "16.15", activity: "Vi samler dagen", detail: "Mentale øvelser og hjemmepraksis" },
   { time: "17.00", activity: "Tak for i dag", detail: "" },
 ];
 
@@ -521,7 +521,7 @@ export default function BloomingEraPage() {
                 som du kan nyde ved vandet.
               </span>{" "}
               <span className="mt-4 block sm:mt-0 sm:inline">
-                Resten af dagen fordyber vi os i visdom, øvelser og varmer os
+                Resten af dagen fordyber vi os i visdom, mentale øvelser og varmer os
                 på brændeovnen, inden du går på land kl. 17 med løftet blik.
               </span>
             </p>
@@ -555,9 +555,9 @@ export default function BloomingEraPage() {
                 Sådan ser en typisk søndag <em>ud</em>
               </p>
               <p className="mx-auto mt-8 max-w-sm text-center font-serif text-xl leading-snug text-earth/70 italic">
-                <strong className="font-bold text-earth">
+                <strong className="mb-4 block font-bold text-accent">
                   “Alt det, du længes efter, bor allerede i dig.”
-                </strong>{" "}
+                </strong>
                 Spørgsmålet er bare, om du skaber plads til at folde det ud.
               </p>
             </div>
