@@ -33,7 +33,7 @@ export const faq: FaqItem[] = [
   {
     question: "Hvad er inkluderet i prisen?",
     answer: [
-      "Alle fem moduler på husbåden med nærende frokost og lækre kolde og varme drikke, det integrerende retreat på Möllan, din journal og adgang til Living Yolates Circle.",
+      "Alle fem moduler på husbåden med nærende frokost og lækre kolde og varme drikke, det integrerende retreat på Möllan og adgang til Living Yolates Circle.",
     ],
   },
   {

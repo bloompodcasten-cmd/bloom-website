@@ -127,7 +127,6 @@ const included = [
   "5 moduler på husbåden i Sluseholmen, kl. 10–17",
   "Integrerende retreat på Möllan 18.–20. juni",
   "Nærende frokostskål og lækre kolde og varme drikke hver søndag",
-  "Din journal, der følger dig gennem fire måneder",
   "Adgang til Living Yolates Circle",
   "Et lille fællesskab på maks. 12 deltagere",
 ];
