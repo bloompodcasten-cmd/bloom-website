@@ -428,7 +428,7 @@ export default function BloomingEraPage() {
                       <ul className="space-y-3">
                         {topic.points.map((point) => (
                           <li key={point} className="flex gap-3">
-                            <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-clay" />
+                            <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent" />
                             <span>{point}</span>
                           </li>
                         ))}
