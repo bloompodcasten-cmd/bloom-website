@@ -763,7 +763,7 @@ export default function BloomingEraPage() {
         <section aria-label="Er Blooming Era noget for dig?" className="bg-sand/60">
           <div className="mx-auto grid max-w-7xl gap-16 px-5 pt-24 pb-12 sm:px-8 md:grid-cols-2 md:gap-20 md:pt-32 md:pb-16 lg:px-12">
             <div className="reveal">
-              <p className="text-xs tracking-[0.28em] text-olive uppercase">
+              <p className="text-xs tracking-[0.28em] text-moss uppercase">
                 Er du klar?
               </p>
               <details className="group mt-5 border-b border-earth/15">
@@ -935,7 +935,7 @@ export default function BloomingEraPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-10">
+            <div className="flex flex-col justify-end">
               <ul className="space-y-4 text-earth/85">
                 {included.map((item) => (
                   <li key={item}>{item}</li>

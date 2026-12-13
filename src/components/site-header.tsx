@@ -17,7 +17,7 @@ const navItems = homepageLive
 export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-6 text-linen sm:px-8 lg:px-12">
+      <div className="flex items-center justify-between gap-3 px-5 py-6 text-linen sm:px-8 lg:px-12">
         <Link
           href={homeHref}
           className="font-serif text-[1.7rem] tracking-[0.14em] italic min-[400px]:text-3xl min-[400px]:tracking-[0.18em] sm:text-4xl"
