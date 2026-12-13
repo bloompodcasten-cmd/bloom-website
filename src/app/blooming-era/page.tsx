@@ -748,7 +748,7 @@ export default function BloomingEraPage() {
                 {paragraph}
               </p>
             ))}
-            <figure className="mt-14 max-w-xl md:mt-20">
+            <figure className="mx-auto mt-14 max-w-xl text-center md:mt-20">
               <blockquote className="font-serif text-[min(1.5rem,6vw)] leading-snug font-bold text-pretty text-accent italic sm:text-3xl">
                 “Jeg står tilbage med følelser af frihed, stolthed, mod og så
                 meget selvkærlighed. Det har været intet mindre end magisk – jeg
@@ -758,7 +758,7 @@ export default function BloomingEraPage() {
                 Anika, deltager på retreat
               </figcaption>
             </figure>
-            <figure className="mt-12 max-w-xl md:mt-14">
+            <figure className="mx-auto mt-12 max-w-xl text-center md:mt-14">
               <blockquote className="font-serif text-[min(1.5rem,6vw)] leading-snug font-bold text-pretty text-accent italic sm:text-3xl">
                 “Jeres evne til at holde rum for alle følelser, der kommer op, er
                 virkelig unik og føles så tryg og dyneblød at læne sig ind i.
