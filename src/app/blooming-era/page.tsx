@@ -102,10 +102,8 @@ const modules: Module[] = [
     tagline: "At træde ind i sit eget udtryk",
     hook: "Hvornår sagde du sidst, hvad du selv ville?",
     description: [
-      "Du ved præcis, hvad alle andre har brug for. Kollegerne, familien, vennerne. Men når nogen spørger, hvad du vil, trækker du på skuldrene og siger: Det er lige meget.",
-      "Det er ikke lige meget. Du har bare øvet dig så længe i at gøre dig lille, at din egen stemme er blevet svær at høre.",
-      "På fjerde modul finder vi den igen. Vi arbejder med dine styrker, dine grænser og det, du har på hjertet – og du øver dig i at sige det højt, i et rum med kvinder, der hepper på dig.",
-      "Din stemme har ventet længe nok.",
+      "På fjerde modul finder vi din stemme igen. Vi arbejder med dine styrker, dine grænser og det, du har på hjertet – og du øver dig i at sige det højt, i et rum med kvinder, der hepper på dig.",
+      "Din stemme er klar til at sige din sandhed højt.",
     ],
   },
   {
@@ -120,7 +118,7 @@ const modules: Module[] = [
     description: [
       "Du har mærket det de sidste måneder. Roen. Lysten. Din egen stemme. Men du kender også frygten for, at det hele forsvinder, når hverdagen tager over igen mandag morgen.",
       "På sidste modul samler vi trådene og forankrer det hele i kroppen, så det bliver ved med at være dit. Du sætter ord på, hvad du drømmer om, og tager de første skridt mod det.",
-      "Du går herfra mere hjemme i dig selv – og med modet til at leve det liv, du har mærket.",
+      "Du går herfra med modet til at leve det liv, du har mærket de sidste måneder.",
     ],
   },
 ];
