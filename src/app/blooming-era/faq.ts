@@ -48,7 +48,7 @@ export const faq: FaqItem[] = [
   {
     question: "Hvor mange deltagere er vi?",
     answer: [
-      `Vi er en lille gruppe på højst ${bloomingEra.seats} deltagere, så der er plads til at blive set og mødt.`,
+      `Vi er en lille gruppe på ${bloomingEra.seats} deltagere, så der er plads til at blive set og mødt.`,
     ],
   },
   {

@@ -128,7 +128,7 @@ const included = [
   "Integrerende retreat på Möllan 18.–20. juni",
   "Nærende frokostskål og lækre kolde og varme drikke hver søndag",
   "Adgang til Living Yolates Circle",
-  "Et lille fællesskab på maks. 12 deltagere",
+  "Et lille fællesskab på 12 deltagere",
 ];
 
 const retreat = {
@@ -943,12 +943,7 @@ export default function BloomingEraPage() {
             <div className="flex flex-col justify-between gap-10">
               <ul className="space-y-4 text-earth/85">
                 {included.map((item) => (
-                  <li key={item} className="flex gap-4">
-                    <span aria-hidden="true" className="text-clay">
-                      ✦
-                    </span>
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
