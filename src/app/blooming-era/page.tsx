@@ -630,26 +630,17 @@ export default function BloomingEraPage() {
         <section
           id="datoer"
           aria-labelledby="dates-title"
-          className="scroll-mt-8 px-5 py-24 sm:px-8 md:py-36 lg:px-12"
+          className="scroll-mt-8 px-5 pt-4 pb-24 sm:px-8 md:pt-8 md:pb-36 lg:px-12"
         >
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <p className="text-xs tracking-[0.28em] text-clay uppercase">
-              Rejsen
-            </p>
-            <h2
-              id="dates-title"
-              className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-7xl"
-            >
-              Fem moduler. <em>Én ny æra.</em>
-            </h2>
-            <p className="mx-auto mt-6 max-w-lg leading-relaxed text-earth/75">
-              Fra den 28. februar folder du dig lidt mere ud for hver gang —
-              fra frø til fuld blomst.
-            </p>
-          </div>
+          <h2
+            id="dates-title"
+            className="reveal mb-10 text-center font-serif text-5xl leading-[0.95] text-earth sm:text-7xl md:mb-16"
+          >
+            De 5 <em>moduler</em>
+          </h2>
 
           {/* Module details */}
-          <ol className="mx-auto mt-16 max-w-5xl border-b border-earth/15 md:mt-24">
+          <ol className="mx-auto max-w-5xl border-b border-earth/15">
             {modules.map((module) => (
               <li
                 key={module.number}
