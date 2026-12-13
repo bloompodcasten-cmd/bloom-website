@@ -244,30 +244,29 @@ const introTopics: IntroTopic[] = [
   {
     title: "Hvad er Blooming Era?",
     paragraphs: [
-      "Blooming Era er en invitation til at stoppe op. Komme til stede på din inderside og skabe forbindelse til dig selv, din intuition og din egen visdom. Et rum, hvor du får mulighed for at mærke, hvad der rører sig i dig, og give plads til det, der gerne vil vokse.",
-      "Vi er kun en lille gruppe, og sammen skaber vi et støttefelt omkring hinanden, hvor der er plads til at være nysgerrig, dele, mærke, udforske og vokse sammen.",
+      "Blooming Era er en invitation til at finde modet til at stoppe op, komme til stede på din inderside og skabe forbindelse til dig selv, din intuition og din egen indre visdom. Et sted, hvor du får mulighed for at mærke, hvad der rører sig i dig, og give plads til det, der gerne vil blomstre.",
+      "Vi er bevidst en lille gruppe, og sammen skaber vi et støttefelt omkring hinanden, hvor der er plads til at være nysgerrig, dele, mærke, udforske og vokse sammen.",
     ],
   },
   {
     title: "Det skal vi lave sammen",
     points: [
-      "Intuitiv bevægelse, der får dig ind i kroppen",
-      "Dans og leg, hvor du giver slip og lader energien flyde",
-      "Pilates, der styrker din krop og din passion",
-      "Yoga og åndedræt, der skaber dybere forbindelse til dig selv",
-      "Mindset og mentale øvelser, der udfordrer gamle overbevisninger",
-      "Transformerende praksisser, der hjælper dig med at finde dine indre styrker og handle på det, der kalder",
+      "Living Yolates og dybt energiarbejde, som skaber forbindelse mellem krop, sind og sjæl",
+      "Dans og frisættelse, som åbner til lethed, kreativitet og livsfuldhed, som alle vores celler lapper i sig",
+      "Pilates, der forstærker dit fundament, din kerne og din holdning til livet",
+      "Yoga og bevidst åndedræt, der skaber centrering og cyklisk bevægelse i dig og dét liv, du vil skabe",
+      "Transformerende praksisser, der hjælper dig med at mærke din intuition, dyrke den og handle på dét, du længes efter",
     ],
   },
   {
-    title: "Det skal du glæde dig til",
+    title: "Det kan du glæde dig til",
     points: [
       "Fire måneder fra februar til juni 2027",
       "Fem søndagsmoduler på husbåden i Sluseholmen, København",
-      "Et integrerende retreat på Möllan den 18.–20. juni 2027",
+      "Et integrerende retreat på Möllan i Sverige den 18.–20. juni 2027",
       "Adgang til Living Yolates Circle mellem modulerne",
-      "En lille, tryg gruppe",
-      "Vi begynder søndag den 28. februar – netop som foråret spirer",
+      "En lille tryg gruppe, der bevidner din proces",
+      "Vi begynder søndag den 28. februar – netop som foråret begynder at spire",
     ],
   },
 ];
@@ -412,9 +411,8 @@ export default function BloomingEraPage() {
               Forandring, der begynder <em>indefra</em>
             </h2>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-earth/80">
-              Nogle gange mærker vi det. En lyst. En impuls. Et indre kald. En
-              fornemmelse af, at noget trækker i os, og at der er noget, vi
-              gerne vil mere af.
+              Nogle gange mærker vi dét. En lyst. En impuls. Et indre kald. En
+              fornemmelse af, at der må være “mere til livet”.
             </p>
 
             <div className="mt-10 max-w-xl border-b border-earth/15">
