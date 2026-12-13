@@ -748,6 +748,16 @@ export default function BloomingEraPage() {
                 {paragraph}
               </p>
             ))}
+            <figure className="mt-14 max-w-xl md:mt-20">
+              <blockquote className="font-serif text-[min(1.5rem,6vw)] leading-snug font-bold text-pretty text-accent italic sm:text-3xl">
+                “Jeg står tilbage med følelser af frihed, stolthed, mod og så
+                meget selvkærlighed. Det har været intet mindre end magisk – jeg
+                står meget stærkere i mig selv.”
+              </blockquote>
+              <figcaption className="mt-5 text-xs tracking-[0.28em] text-earth/60 uppercase">
+                Anika, deltager på retreat
+              </figcaption>
+            </figure>
           </div>
 
           <ul className="reveal grid grid-cols-2 gap-3 md:col-span-5 md:col-start-8 md:gap-4">
