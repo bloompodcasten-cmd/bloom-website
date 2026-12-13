@@ -357,9 +357,9 @@ export default function BloomingEraPage() {
             </h1>
             <p className="mt-8 max-w-lg animate-unfold text-lg leading-relaxed opacity-90 [animation-delay:350ms]">
               Du ved det godt inderst inde. Der bor mere i dig – mere lyst, mere
-              drive, mere liv. Blooming Era er rummet, hvor du rydder op, kommer
-              hjem i dig selv og vækker alt det, der har ventet. Ikke bare for at
-              mærke det, men for at leve det.
+              drive, mere liv. Blooming Era er skabt til at vende blikket indad,
+              slippe gamle mønstre og læne dig ind i dit unikke udtryk. Ikke bare
+              for at mærke det, men for at leve det.
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
