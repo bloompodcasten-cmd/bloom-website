@@ -88,7 +88,7 @@ const modules: Module[] = [
     hook: "Hvor blev din gnist af?",
     description: [
       "Du kan ikke huske, hvornår du sidst mærkede dig selv. Du overlever i stedet for at leve. Men inderst inde ved vi godt, at vi har alt, hvad vi skal bruge. Du er allerede levende, legende og magnetisk. Du er en sommerfugl, der bare har glemt, at hun kan flyve.",
-      "På tredje modul danser vi, leger og bevæger os, til kroppen vågner. Ingen skal kunne trinene, og ingen kigger. Det er her, energien kommer tilbage – og med den svarene på, hvad du egentlig har lyst til.",
+      "På tredje modul danser vi, leger og bevæger os, til kroppen vågner. Det er her, energien kommer tilbage – og med den svarene på, hvad du egentlig har lyst til.",
       "Lysten er ikke væk. Den har bare ventet på, at du gav den plads.",
     ],
   },
