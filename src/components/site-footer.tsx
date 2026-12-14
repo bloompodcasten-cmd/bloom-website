@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { companyLine } from "@/lib/company";
 import { homeHref, site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -33,7 +34,15 @@ export function SiteFooter() {
           >
             {site.contactEmail}
           </a>
-          <p className="mt-2 text-linen/75">© BLOOM</p>
+          <nav aria-label="Juridisk" className="mt-2 flex gap-5">
+            <Link href="/handelsbetingelser" className="text-linen/90 transition-colors hover:text-linen">
+              Handelsbetingelser
+            </Link>
+            <Link href="/privatlivspolitik" className="text-linen/90 transition-colors hover:text-linen">
+              Privatliv
+            </Link>
+          </nav>
+          <p className="text-[0.65rem] tracking-[0.2em] text-linen/75">{companyLine}</p>
         </div>
       </div>
     </footer>

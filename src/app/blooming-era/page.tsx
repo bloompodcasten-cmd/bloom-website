@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { LoopingVideo } from "@/components/looping-video";
@@ -450,16 +451,30 @@ export default function BloomingEraPage() {
               className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
             >
               {bloomingEra.salesOpen ? <SeatCheckout /> : <WaitlistForm />}
-              {showRefundLink && (
-                <p className="mt-3 text-sm text-earth/60">
-                  <a
-                    href="#refusion"
-                    className="underline underline-offset-4 hover:text-clay"
-                  >
-                    Læs om afbud og refusion
-                  </a>
-                </p>
-              )}
+              <p className="mt-3 text-sm text-earth/60">
+                {bloomingEra.salesOpen && <>Når du betaler, accepterer du vores{" "}</>}
+                <Link
+                  href="/handelsbetingelser"
+                  className="underline underline-offset-4 hover:text-clay"
+                >
+                  {bloomingEra.salesOpen ? "handelsbetingelser" : "Handelsbetingelser"}
+                </Link>
+                {" · "}
+                <Link
+                  href="/privatlivspolitik"
+                  className="underline underline-offset-4 hover:text-clay"
+                >
+                  {bloomingEra.salesOpen ? "privatlivspolitik" : "Privatlivspolitik"}
+                </Link>
+                {showRefundLink && (
+                  <>
+                    {" · "}
+                    <a href="#refusion" className="underline underline-offset-4 hover:text-clay">
+                      Afbud og refusion
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
           </div>
         </section>

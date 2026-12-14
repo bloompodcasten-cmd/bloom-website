@@ -125,7 +125,12 @@ export function WaitlistForm() {
           />
           <span>
             Ja tak, BLOOM må gemme mit navn og min e-mail og skrive til mig om
-            Blooming Era. Du kan altid bede os slette dig fra listen.
+            Blooming Era. Du kan altid bede os slette dig fra listen. Læs mere i
+            vores{" "}
+            <a href="/privatlivspolitik" className="underline underline-offset-4 hover:text-clay">
+              privatlivspolitik
+            </a>
+            .
           </span>
         </label>
         {errors.consent && (
