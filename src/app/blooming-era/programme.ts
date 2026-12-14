@@ -13,7 +13,7 @@ export const bloomingEra = {
   salesOpen: false,
   currency: "dkk",
   /** Normal price, paid in instalments after the early-bird deadline. */
-  priceOre: 1_999_500,
+  priceOre: 2_199_500,
   /** One discount at a time: early bird OR paying up front. */
   discountOre: 200_000,
   /**
@@ -29,9 +29,10 @@ export const bloomingEra = {
   /** Early-bird pricing applies to sign-ups up to and including this day. */
   earlyBirdEndsAt: "2027-01-04T23:59:59+01:00",
   earlyBirdLabel: "4. januar 2027",
+  earlyBirdShortLabel: "4. januar",
 } as const;
 
-/** Price with a discount (17.995 kr.). */
+/** Price with a discount (19.995 kr.). */
 export const discountedPriceOre = bloomingEra.priceOre - bloomingEra.discountOre;
 
 export type PaymentPlan = "full" | "instalments";
@@ -60,7 +61,7 @@ export function isEarlyBird(now: number): boolean {
 
 /**
  * Splits a total into whole-krone instalments that are equal except the last,
- * which absorbs the rounding (17.995 kr. → 4.499 + 4.499 + 4.499 + 4.498).
+ * which absorbs the rounding (19.995 kr. → 4.999 + 4.999 + 4.999 + 4.998).
  */
 export function splitIntoInstalments(totalOre: number, count: number): number[] {
   const totalKr = Math.round(totalOre / 100);
@@ -121,7 +122,7 @@ const numberFormat = new Intl.NumberFormat("da-DK", {
   maximumFractionDigits: 2,
 });
 
-/** 1999500 → "19.995 kr." */
+/** 2199500 → "21.995 kr." */
 export function formatKr(ore: number): string {
   return `${numberFormat.format(ore / 100)} kr.`;
 }

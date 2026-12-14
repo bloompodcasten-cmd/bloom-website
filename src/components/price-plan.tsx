@@ -1,6 +1,6 @@
 "use client";
 
-import { bloomingEra, formatKr } from "@/app/blooming-era/programme";
+import { bloomingEra, discountedPriceOre, formatKr } from "@/app/blooming-era/programme";
 import { usePricing } from "@/app/blooming-era/use-pricing";
 
 /**
@@ -13,8 +13,18 @@ export function PricePlan() {
 
   return (
     <div>
+      <dl className="mb-8 space-y-1 font-serif text-[min(1.5rem,5.3vw)] whitespace-nowrap text-earth sm:text-2xl">
+        <div className="flex gap-x-2">
+          <dt>Normalpris:</dt>
+          <dd>{formatKr(bloomingEra.priceOre)}</dd>
+        </div>
+        <div className="flex gap-x-2 font-bold">
+          <dt>Early bird til {bloomingEra.earlyBirdShortLabel}:</dt>
+          <dd>{formatKr(discountedPriceOre)}</dd>
+        </div>
+      </dl>
       <p className="font-serif text-2xl text-earth">
-        {bloomingEra.salesOpen ? "Sikr din plads i dag for" : "Sikr din plads for"}
+        Sikr din plads i dag for
       </p>
       <p className="mt-1 font-serif text-6xl leading-none text-earth sm:text-7xl">
         {formatKr(today.amountOre)}
@@ -41,7 +51,7 @@ export function PricePlan() {
                     index === 0 ? "bg-accent" : "bg-sand ring-1 ring-accent"
                   }`}
                 />
-                <span className="mt-3 block text-xs tracking-[0.12em] text-earth/70 uppercase">
+                <span className="mt-3 block text-xs tracking-[0.06em] whitespace-nowrap text-earth/70 uppercase sm:tracking-[0.12em]">
                   {instalment.label}
                 </span>
                 <span className="mt-1 block font-serif text-lg text-earth sm:text-xl">
