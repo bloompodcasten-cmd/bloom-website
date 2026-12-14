@@ -21,7 +21,7 @@ const rateDates = bloomingEra.laterInstalments.map((rate) => rate.label);
 export default function TermsPage() {
   return (
     <LegalPage title="Handelsbetingelser" updated="14. december 2026">
-      <LegalSection title="Sælger">
+      <LegalSection title="Hvem er vi?">
         <p>
           {companyLine}
           <br />
