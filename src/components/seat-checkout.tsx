@@ -56,7 +56,7 @@ export function SeatCheckout() {
   return (
     <form action={formAction}>
       <fieldset disabled={pending} className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-5 text-xs tracking-[0.28em] text-clay uppercase">
+        <legend className="mb-5 text-xs tracking-[0.28em] text-accent uppercase">
           Sikr din plads
         </legend>
         {pricing.earlyBird && (

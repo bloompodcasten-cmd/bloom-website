@@ -396,7 +396,7 @@ export default function BloomingEraPage() {
         >
           <div className="reveal mx-auto grid max-w-6xl gap-12 bg-sand px-6 py-14 sm:px-12 md:grid-cols-2 md:px-16 md:py-20">
             <div>
-              <p className="text-xs tracking-[0.28em] text-clay uppercase">
+              <p className="text-xs tracking-[0.28em] text-accent uppercase">
                 Kun {programme.seats} pladser
               </p>
               <h2
@@ -412,7 +412,7 @@ export default function BloomingEraPage() {
 
             <div className="flex flex-col justify-end gap-12">
               <div>
-                <h3 className="text-xs tracking-[0.28em] text-clay uppercase">
+                <h3 className="text-xs tracking-[0.28em] text-accent uppercase">
                   Datoerne
                 </h3>
                 <ul className="mt-5 space-y-3 text-earth/85">
@@ -434,7 +434,7 @@ export default function BloomingEraPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-xs tracking-[0.28em] text-clay uppercase">
+                <h3 className="text-xs tracking-[0.28em] text-accent uppercase">
                   Det er inkluderet
                 </h3>
                 <ul className="mt-5 space-y-3 text-earth/85">
@@ -577,11 +577,9 @@ export default function BloomingEraPage() {
             </p>
             <h2
               id="sunday-title"
-              className="mt-5 font-serif text-[2.6rem] leading-[0.95] text-earth sm:text-6xl"
+              className="mt-5 font-serif text-[min(2.6rem,10.5vw)] leading-[0.95] whitespace-nowrap text-earth sm:text-6xl"
             >
-              En <span className="whitespace-nowrap">
-                Blooming-<em>søndag</em>
-              </span>
+              En Blooming-<em>søndag</em>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-earth/80">
               {/* Each part of the day on its own line on phones; one flowing paragraph from sm up. */}

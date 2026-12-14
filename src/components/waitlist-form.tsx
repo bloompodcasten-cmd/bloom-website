@@ -41,7 +41,7 @@ export function WaitlistForm() {
 
   return (
     <form action={formAction} noValidate>
-      <p className="text-xs tracking-[0.28em] text-clay uppercase">
+      <p className="text-xs tracking-[0.28em] text-accent uppercase">
         Skriv dig på ventelisten
       </p>
       <p className="mt-5 font-serif text-2xl text-earth sm:text-3xl">
