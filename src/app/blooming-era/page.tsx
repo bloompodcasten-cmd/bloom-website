@@ -303,9 +303,11 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
   return (
     <a
       href="#sikr-din-plads"
-      className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-center text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      <SignUpLabel />
+      <span className="text-balance">
+        <SignUpLabel />
+      </span>
       <span aria-hidden="true">→</span>
     </a>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { bloomingEra } from "@/app/blooming-era/programme";
 import { useSalesOpen } from "@/app/blooming-era/use-sales-open";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { WaitlistForm } from "@/components/waitlist-form";
@@ -37,5 +38,7 @@ export function SalesGate({ showRefundLink }: { showRefundLink: boolean }) {
 
 /** The sign-up button text, which changes when sales open. */
 export function SignUpLabel() {
-  return useSalesOpen() ? "Tilmeld dig nu" : "Skriv dig på ventelisten";
+  return useSalesOpen()
+    ? "Tilmeld dig nu"
+    : `Salget åbner ${bloomingEra.salesOpensLabel}`;
 }

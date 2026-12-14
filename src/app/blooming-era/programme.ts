@@ -11,6 +11,7 @@ export const bloomingEra = {
    * is closed; from then on checkout opens by itself, no deploy needed.
    */
   salesOpensAt: "2026-12-15T12:00:00+01:00",
+  salesOpensLabel: "15/12 kl. 12.00",
   currency: "dkk",
   /** Normal price, paid in instalments after the early-bird deadline. */
   priceOre: 2_199_500,
