@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { LoopingVideo } from "@/components/looping-video";
-import { PricePlan, PriceTeaser } from "@/components/price-plan";
+import { PricePlan } from "@/components/price-plan";
 import { SeatCheckout } from "@/components/seat-checkout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -358,11 +358,8 @@ export default function BloomingEraPage() {
             </p>
 
             <div className="mt-10 flex animate-unfold flex-col gap-8 [animation-delay:500ms]">
-              <div className="flex flex-col gap-3">
-                <div>
-                  <SignUpButton />
-                </div>
-                <PriceTeaser />
+              <div>
+                <SignUpButton />
               </div>
               <dl className="flex gap-8 text-sm">
                 <div>
@@ -387,6 +384,82 @@ export default function BloomingEraPage() {
                   </dd>
                 </div>
               </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* Price & signup */}
+        <section
+          id="tilmelding"
+          aria-labelledby="signup-title"
+          className="scroll-mt-8 px-5 pt-16 sm:px-8 md:pt-24 lg:px-12"
+        >
+          <div className="reveal mx-auto grid max-w-6xl gap-12 bg-sand px-6 py-14 sm:px-12 md:grid-cols-2 md:px-16 md:py-20">
+            <div>
+              <p className="text-xs tracking-[0.28em] text-clay uppercase">
+                Kun {programme.seats} pladser
+              </p>
+              <h2
+                id="signup-title"
+                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
+              >
+                Træd ind i din <em>blooming era</em>
+              </h2>
+              <div className="mt-10">
+                <PricePlan />
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-end gap-12">
+              <div>
+                <h3 className="text-xs tracking-[0.28em] text-clay uppercase">
+                  Datoerne
+                </h3>
+                <ul className="mt-5 space-y-3 text-earth/85">
+                  {modules.map((module) => (
+                    <li key={module.number}>
+                      {module.date}
+                      <span className="block text-sm text-earth/60">
+                        Modul {module.number}: {module.titleStart}{" "}
+                        {module.titleAccent}
+                      </span>
+                    </li>
+                  ))}
+                  <li>
+                    Fredag 18.–søndag 20. juni 2027
+                    <span className="block text-sm text-earth/60">
+                      Integrerende retreat på Möllan
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs tracking-[0.28em] text-clay uppercase">
+                  Det er inkluderet
+                </h3>
+                <ul className="mt-5 space-y-3 text-earth/85">
+                  {included.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div
+              id="sikr-din-plads"
+              className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
+            >
+              {bloomingEra.salesOpen ? <SeatCheckout /> : <WaitlistForm />}
+              {showRefundLink && (
+                <p className="mt-3 text-sm text-earth/60">
+                  <a
+                    href="#refusion"
+                    className="underline underline-offset-4 hover:text-clay"
+                  >
+                    Læs om afbud og refusion
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -937,54 +1010,6 @@ export default function BloomingEraPage() {
           </div>
         </section>
 
-        {/* Price & signup */}
-        <section
-          id="tilmelding"
-          aria-labelledby="signup-title"
-          className="scroll-mt-8 px-5 pb-24 sm:px-8 md:pb-36 lg:px-12"
-        >
-          <div className="reveal mx-auto grid max-w-6xl gap-12 bg-sand px-6 py-14 sm:px-12 md:grid-cols-2 md:px-16 md:py-20">
-            <div>
-              <p className="text-xs tracking-[0.28em] text-clay uppercase">
-                Kun {programme.seats} pladser
-              </p>
-              <h2
-                id="signup-title"
-                className="mt-5 font-serif text-5xl leading-[0.95] text-earth sm:text-6xl"
-              >
-                Træd ind i din <em>blooming era</em>
-              </h2>
-              <div className="mt-10">
-                <PricePlan />
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-end">
-              <ul className="space-y-4 text-earth/85">
-                {included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div
-              id="sikr-din-plads"
-              className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
-            >
-              {bloomingEra.salesOpen ? <SeatCheckout /> : <WaitlistForm />}
-              {showRefundLink && (
-                <p className="mt-3 text-sm text-earth/60">
-                  <a
-                    href="#refusion"
-                    className="underline underline-offset-4 hover:text-clay"
-                  >
-                    Læs om afbud og refusion
-                  </a>
-                </p>
-              )}
-            </div>
-          </div>
-        </section>
 
       </main>
 

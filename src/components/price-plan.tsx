@@ -63,9 +63,9 @@ export function PricePlan() {
           <>
             Early bird til {bloomingEra.earlyBirdLabel}: du sparer{" "}
             {formatKr(bloomingEra.discountOre)}{" "}
-            <span className="text-earth/60">
+            <strong className="font-bold text-earth">
               (normalpris {formatKr(bloomingEra.priceOre)})
-            </span>
+            </strong>
           </>
         ) : (
           <>
@@ -78,19 +78,5 @@ export function PricePlan() {
         )}
       </p>
     </div>
-  );
-}
-
-/** One line for the hero: what it costs to secure a seat today. */
-export function PriceTeaser() {
-  const pricing = usePricing();
-  return (
-    <p className="text-sm text-linen/85">
-      Sikr din plads for{" "}
-      <strong className="font-medium text-linen">
-        {formatKr(pricing.schedule[0].amountOre)}
-      </strong>{" "}
-      {bloomingEra.salesOpen ? "i dag" : "ved tilmelding"} · resten i rater
-    </p>
   );
 }
