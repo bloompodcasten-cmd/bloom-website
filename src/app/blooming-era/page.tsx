@@ -1005,10 +1005,11 @@ export default function BloomingEraPage() {
                 </details>
               ))}
             </div>
+            <div className="mt-16 text-center md:mt-20">
+              <SignUpButton tone="dark" />
+            </div>
           </div>
         </section>
-
-
       </main>
 
       <SiteFooter />

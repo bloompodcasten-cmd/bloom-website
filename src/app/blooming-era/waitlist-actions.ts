@@ -63,15 +63,24 @@ export async function joinWaitlist(
     };
   }
 
-  const { error } = await supabase.from("waitlist_signups").insert({
+  const row = {
     programme: bloomingEra.id,
     name: values.name,
     email: values.email,
     consent_at: new Date().toISOString(),
-  });
+  };
+  let { error } = await supabase.from("waitlist_signups").insert(row);
+
+  // A database that has been idle can take a moment to wake up; try again
+  // a couple of times before giving up.
+  for (let attempt = 1; error && error.code !== ALREADY_ON_LIST && attempt <= 2; attempt++) {
+    console.warn(`Waitlist: insert failed, retrying (${attempt}).`, error.message.slice(0, 200));
+    await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+    ({ error } = await supabase.from("waitlist_signups").insert(row));
+  }
 
   if (error && error.code !== ALREADY_ON_LIST) {
-    console.error("Waitlist: insert failed.", error.message);
+    console.error("Waitlist: insert failed.", error.message.slice(0, 500));
     return {
       status: "error",
       message: "Noget gik galt, da vi skulle gemme dig på listen. Prøv igen om lidt.",
