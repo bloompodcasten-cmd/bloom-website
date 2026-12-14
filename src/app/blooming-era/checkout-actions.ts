@@ -11,6 +11,7 @@ import {
   formatKr,
   type CheckoutState,
   getPricing,
+  isSalesOpen,
   type PaymentPlan,
   type Pricing,
 } from "./programme";
@@ -111,7 +112,7 @@ function sessionParams(
       submit: {
         message: `Dit kort gemmes sikkert hos Stripe, og de næste rater trækkes automatisk: ${later
           .map((instalment) => `${instalment.label} ${formatKr(instalment.amountOre)}`)
-          .join(", ")}. I alt ${formatKr(pricing.instalmentTotalOre)}`,
+          .join(", ")} – i alt ${formatKr(pricing.instalmentTotalOre)}`,
       },
     },
   };
@@ -122,7 +123,7 @@ export async function startCheckout(
   formData: FormData,
 ): Promise<CheckoutState> {
   // Buttons are hidden while sales are closed; refuse direct calls too.
-  if (!bloomingEra.salesOpen) {
+  if (!isSalesOpen(Date.now())) {
     return { message: NOT_READY };
   }
 

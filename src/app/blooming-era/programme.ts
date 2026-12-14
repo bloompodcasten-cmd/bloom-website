@@ -7,10 +7,10 @@ export const bloomingEra = {
   description: "4 måneders forløb med 5 moduler på husbåden og integrerende retreat 18.–20. juni 2027",
   seats: 12,
   /**
-   * While false, the sign-up buttons lead to a waitlist and checkout is closed.
-   * Set to true when sales open.
+   * Until this moment the sign-up buttons lead to the waitlist and checkout
+   * is closed; from then on checkout opens by itself, no deploy needed.
    */
-  salesOpen: false,
+  salesOpensAt: "2026-12-15T12:00:00+01:00",
   currency: "dkk",
   /** Normal price, paid in instalments after the early-bird deadline. */
   priceOre: 2_199_500,
@@ -31,6 +31,17 @@ export const bloomingEra = {
   earlyBirdLabel: "4. januar 2027",
   earlyBirdShortLabel: "4. januar",
 } as const;
+
+/**
+ * Whether checkout is open. NEXT_PUBLIC_SALES_OPEN_NOW=1 (local .env only)
+ * opens it early, for test payments with Stripe test keys.
+ */
+export function isSalesOpen(now: number): boolean {
+  return (
+    process.env.NEXT_PUBLIC_SALES_OPEN_NOW === "1" ||
+    now >= Date.parse(bloomingEra.salesOpensAt)
+  );
+}
 
 /** Price with a discount (19.995 kr.). */
 export const discountedPriceOre = bloomingEra.priceOre - bloomingEra.discountOre;

@@ -1,12 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { LoopingVideo } from "@/components/looping-video";
 import { PricePlan } from "@/components/price-plan";
-import { SeatCheckout } from "@/components/seat-checkout";
+import { SalesGate, SignUpLabel } from "@/components/sales-gate";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { WaitlistForm } from "@/components/waitlist-form";
 import aboutCoffee from "@/assets/images/about-coffee.jpg";
 import fruitTable from "@/assets/images/fruit-table.jpg";
 import houseboatRoom from "@/assets/images/houseboat-room.jpg";
@@ -307,7 +305,7 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
       href="#sikr-din-plads"
       className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      {bloomingEra.salesOpen ? "Tilmeld dig nu" : "Skriv dig på ventelisten"}
+      <SignUpLabel />
       <span aria-hidden="true">→</span>
     </a>
   );
@@ -450,31 +448,7 @@ export default function BloomingEraPage() {
               id="sikr-din-plads"
               className="scroll-mt-8 border-t border-earth/15 pt-12 md:col-span-2"
             >
-              {bloomingEra.salesOpen ? <SeatCheckout /> : <WaitlistForm />}
-              <p className="mt-3 text-sm text-earth/60">
-                {bloomingEra.salesOpen && <>Når du betaler, accepterer du vores{" "}</>}
-                <Link
-                  href="/handelsbetingelser"
-                  className="underline underline-offset-4 hover:text-clay"
-                >
-                  {bloomingEra.salesOpen ? "handelsbetingelser" : "Handelsbetingelser"}
-                </Link>
-                {" · "}
-                <Link
-                  href="/privatlivspolitik"
-                  className="underline underline-offset-4 hover:text-clay"
-                >
-                  {bloomingEra.salesOpen ? "privatlivspolitik" : "Privatlivspolitik"}
-                </Link>
-                {showRefundLink && (
-                  <>
-                    {" · "}
-                    <a href="#refusion" className="underline underline-offset-4 hover:text-clay">
-                      Afbud og refusion
-                    </a>
-                  </>
-                )}
-              </p>
+              <SalesGate showRefundLink={showRefundLink} />
             </div>
           </div>
         </section>

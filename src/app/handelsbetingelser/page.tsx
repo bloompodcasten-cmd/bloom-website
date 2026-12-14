@@ -55,7 +55,7 @@ export default function TermsPage() {
             {formatKr(discountedPriceOre)}.
           </li>
         </ul>
-        <p>Alle priser er i danske kroner.</p>
+        <p>Alle priser er i danske kroner inkl. moms.</p>
       </LegalSection>
 
       <LegalSection title="Betaling">
