@@ -101,6 +101,20 @@ export default function TermsPage() {
           <a href="/privatlivspolitik">privatlivspolitik</a>.
         </p>
       </LegalSection>
+
+      <LegalSection title="Klage">
+        <p>
+          Er du utilfreds, så skriv til {mail}, så finder vi en løsning sammen.
+        </p>
+        <p>
+          Kan vi ikke blive enige, kan du klage til Nævnenes Hus, Toldboden 2,
+          8800 Viborg, via{" "}
+          <a href="https://www.naevneneshus.dk" target="_blank" rel="noreferrer">
+            naevneneshus.dk
+          </a>
+          .
+        </p>
+      </LegalSection>
     </LegalPage>
   );
 }
