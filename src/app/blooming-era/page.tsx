@@ -303,9 +303,9 @@ function SignUpButton({ tone = "light" }: { tone?: Tone }) {
   return (
     <a
       href="#sikr-din-plads"
-      className={`inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-center text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
+      className={`inline-flex max-w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-center text-sm tracking-[0.18em] uppercase transition-colors duration-300 ${styles}`}
     >
-      <span className="text-balance">
+      <span>
         <SignUpLabel />
       </span>
       <span aria-hidden="true">→</span>
@@ -840,7 +840,7 @@ export default function BloomingEraPage() {
               </li>
             ))}
           </ul>
-          <div className="reveal mt-16 text-center md:mt-20">
+          <div className="reveal mt-16 text-center md:col-span-12 md:mt-20">
             <SignUpButton tone="dark" />
           </div>
         </section>
