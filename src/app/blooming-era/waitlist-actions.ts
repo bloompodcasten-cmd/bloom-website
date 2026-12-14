@@ -1,6 +1,7 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { site } from "@/lib/site";
 import { bloomingEra } from "./programme";
 
 export type WaitlistField = "name" | "email" | "consent";
@@ -58,7 +59,7 @@ export async function joinWaitlist(
     console.error("Waitlist: Supabase environment variables are missing.");
     return {
       status: "error",
-      message: "Ventelisten er ikke helt klar endnu. Skriv til os på mail i stedet.",
+      message: `Ventelisten er ikke helt klar endnu. Skriv til os på ${site.contactEmail}, så skriver vi dig på.`,
       values,
     };
   }
@@ -83,7 +84,7 @@ export async function joinWaitlist(
     console.error("Waitlist: insert failed.", error.message.slice(0, 500));
     return {
       status: "error",
-      message: "Noget gik galt, da vi skulle gemme dig på listen. Prøv igen om lidt.",
+      message: `Noget gik galt, da vi skulle gemme dig på listen. Prøv igen om lidt – eller skriv til os på ${site.contactEmail}, så skriver vi dig på.`,
       values,
     };
   }
