@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { countTakenSeats } from "./bookings";
+import { reserveSeat } from "./bookings";
 import {
   bloomingEra,
   formatKr,
@@ -23,6 +23,8 @@ const NOT_READY =
   "Betalingen er ikke åbnet endnu. Skriv til os på mail, så hjælper vi dig.";
 const SOLD_OUT =
   "Alle pladser er desværre taget. Skriv til os, så sætter vi dig på venteliste.";
+const ALL_HELD =
+  "Alle pladser er reserveret lige nu, men ikke alle er betalt endnu. Prøv igen om en halv time – måske bliver der en plads ledig.";
 const INSTALMENTS_CLOSED =
   "Det er ikke længere muligt at betale i rater. Vælg at betale på én gang.";
 const SOMETHING_WRONG =
@@ -146,26 +148,30 @@ export async function startCheckout(
 
   let checkoutUrl: string;
   try {
-    const taken = await countTakenSeats(supabase, bloomingEra.id);
-    if (taken >= bloomingEra.seats) {
-      return { message: SOLD_OUT };
+    const expiresAt = new Date(Date.now() + CHECKOUT_MINUTES * 60_000);
+    const seat = await reserveSeat(supabase, plan, expiresAt);
+    if (seat.reason === "sold_out") return { message: SOLD_OUT };
+    if (seat.reason === "held") return { message: ALL_HELD };
+
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await stripe.checkout.sessions.create(
+        sessionParams(plan, pricing, await siteOrigin(), expiresAt),
+      );
+    } catch (error) {
+      // Give the seat back if Stripe could not open the payment.
+      await supabase.from("programme_bookings").delete().eq("id", seat.bookingId);
+      throw error;
     }
 
-    const expiresAt = new Date(Date.now() + CHECKOUT_MINUTES * 60_000);
-    const session = await stripe.checkout.sessions.create(
-      sessionParams(plan, pricing, await siteOrigin(), expiresAt),
-    );
-
-    const { error } = await supabase.from("programme_bookings").insert({
-      programme: bloomingEra.id,
-      plan,
-      status: "pending",
-      expires_at: expiresAt.toISOString(),
-      stripe_checkout_session_id: session.id,
-    });
+    const { error } = await supabase
+      .from("programme_bookings")
+      .update({ stripe_checkout_session_id: session.id })
+      .eq("id", seat.bookingId);
     if (error || !session.url) {
       // Never let someone pay for a seat we have not recorded.
       await stripe.checkout.sessions.expire(session.id);
+      await supabase.from("programme_bookings").delete().eq("id", seat.bookingId);
       throw new Error(error?.message ?? "Checkout session has no URL.");
     }
     checkoutUrl = session.url;
